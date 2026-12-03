@@ -52,18 +52,24 @@ claims, and are not a matched leaderboard against historical resized-grid runs.
 
 ## Access and report delivery
 
-- Repository: https://github.com/Lorain777/cs230-fibroid-elva
+- Repository: https://github.com/elvayuhao/cs230-fibroid-elva
 - Working branch: `elva/cs230-uterine-fibroid`
-- Own private W&B: https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/workspace
+- Own private W&B, essential results: https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/workspace?nw=vj0q070dic9
 - Existing Overleaf: https://www.overleaf.com/project/6b0e33fd75dd82c20f5ac7a7
 
-W&B project access was verified through an authenticated read-only query and
-remains PRIVATE. Website UI access is not verified: the browser attachment is
-blocked by the desktop client's network-policy requirement. Overleaf has not
-been updated during this handoff. Its current online source must be inspected
-and backed up before merging the local candidate, preserving the user's edits.
-The local eight-page PDF and seven-file Overleaf ZIP are available separately;
-required author-written/reviewed sections and AI disclosure remain explicit.
+The repository was transferred to the user's `elvayuhao` account and verified in
+their signed-in browser; its history and private visibility were preserved.
+Private links require an authorized signed-in account. W&B was also verified in
+the user's browser. Its essential-results view separates matched results from
+secondary protocols and preserves all original runs.
+
+The existing Overleaf project was backed up, reconciled with the user's edits,
+updated and compiled online. The report has five main-text pages and eight total
+pages including contributions, AI disclosure, references and appendices. It is
+not submission-ready: the authors must finish the abstract, their interpretation
+and conclusion, and confirm contributions and contact details. The repository's
+older report source is a historical snapshot; the live Overleaf project is the
+current edited report.
 
 ## Reproducibility and exclusions
 

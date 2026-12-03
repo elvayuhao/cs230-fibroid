@@ -2,6 +2,17 @@
 
 ## Current user direction on 3 December 2026
 
+**Latest presentation delivery supersedes the historical access notes below:**
+repository transferred to and browser/API verified under
+`https://github.com/elvayuhao/cs230-fibroid-elva`, same history and PRIVATE.
+W&B essential-results view `nw=vj0q070dic9` contains eight focused panels and was
+copied into the user's workspace; all55 runs preserved. The existing Overleaf
+project was updated online, backed up/read back, compiled without errors or
+warnings, and now links to the new owner and focused W&B view. Five main pages,
+eight total; authors still must finish the abstract, interpretation/conclusion,
+related-work discussion, emails and contribution/disclosure confirmation.
+No experiments resumed. Details and link-update QA limitations are in STATE.
+
 Code handoff completed: commit41f06b6b03f84311bb9d5b14b9c699a491535c32 pushed
 only to Lorain777/cs230-fibroid-elva; exact remote536-file tree and README readback
 verified, repository PRIVATE. W&B authenticated project read succeeded PRIVATE.

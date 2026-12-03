@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ALLOWED_URL="https://github.com/Lorain777/cs230-fibroid-elva.git"
-ALLOWED_SSH="git@github.com:Lorain777/cs230-fibroid-elva.git"
+ALLOWED_URL="https://github.com/elvayuhao/cs230-fibroid-elva.git"
+ALLOWED_SSH="git@github.com:elvayuhao/cs230-fibroid-elva.git"
 ALLOWED_BRANCH="elva/cs230-uterine-fibroid"
 remote_name="$1"
 remote_url="$2"

@@ -2,6 +2,101 @@
 
 ## User freeze and current delivery override — 3 December 2026
 
+**Owner, focused W&B and report-link delivery — 3 December 2026:** at the user's
+explicit request, the existing private GitHub repository was transferred once
+from Lorain777 to `elvayuhao/cs230-fibroid-elva`. The user account accepted the
+transfer in Chrome; GitHub now displays `You own elvayuhao/cs230-fibroid-elva`.
+Authenticated REST readback confirms the same repository ID1454649927, PRIVATE,
+and unchanged branch/history. Local origin and the pre-push allowlist now name
+elvayuhao; branch and fast-forward protections remain. This supersedes all older
+ownership and unresolved-access statements below. No scientific source/test edit.
+
+W&B now has a saved `Elva — essential results` view `nw=vj0q070dic9`, also copied
+successfully into the user's personal workspace. Eight panels show the matched
+control/random/RSC best/final table, Dice curve, FP comparison, existing best/final
+MRI-mask media, interpretation limits and a separate native/validity summary.
+The three primary runs are filtered; secondary audits are links, not mixed into
+the leaderboard. All55 runs retained, no run/metric deletion, no new media upload,
+no visibility change. Actual tables, curve and existing MRI media rendered in
+Chrome; static summaries match the saved authenticated source summaries.
+
+Overleaf was freshly backed up again and only `main.tex` changed: both repository
+links now use elvayuhao, W&B points to the essential-results view, and the stale
+unresolved-access sentence is corrected. Fresh online source ZIP readback proves
+all six members present, modified main exactly matches the uploaded bytes and the
+other five files are unchanged. Online compile:0errors/0warnings/2underfull-info;
+8totalpages/5main remain. See `run_outputs/overleaf_owner_links_20261203/`.
+The subsequent PDF-download attempt timed out and browser debugger detached;
+no new final-PDF download or fresh whole-PDF visual audit is claimed for this
+narrow link update. The prior eight-page visual audit remains historical.
+The author abstract, interpretation/conclusion, related-work comparison, emails
+and contributions/disclosure confirmation still need human completion.
+Experiment freeze and paused automation remain; no training or paid call.
+
+**GitHub access repaired after explicit user approval, 3 December 2026:** user
+answered `help me do it` to the specific proposal to add their `elvayuhao` account
+as collaborator. Fresh owner-side checks verified Lorain777/admin, PRIVATE
+repository, no access and no pending invite; a single authorized collaborator
+PUT returned 201, invitation348375968, permission `write`. The invitation was
+accepted in the user's Chrome under `elvayuhao`. GitHub visibly confirmed
+`You now have push access to the Lorain777/cs230-fibroid-elva repository.` The
+requested root URL now displays the real file tree and README on branch
+`elva/cs230-uterine-fibroid`, with the PRIVATE badge retained. This supersedes
+the unresolved GitHub-access statements below. Repository ownership/visibility
+unchanged; no code push, training or paid task occurred. Both GitHub and the
+verified W&B project tabs were retained for the user.
+
+**Fresh GitHub/W&B access check, 3 December 2026:** Chrome's GitHub user menu
+and connected GitHub profile both identify `elvayuhao`; the requested repository
+returns 404 to that account. Fresh authenticated owner-side GETs identify
+`Lorain777`, return 200 for the existing PRIVATE repository, confirm default
+branch `elva/cs230-uterine-fibroid`, and show `elvayuhao` permission `none` with
+no pending invitation. No permission change or invitation has been made.
+W&B was successfully opened in the user's Chrome: project `umd-fibroid` under
+`elvayu-stanford-university`, account display Hao Yu, 55 listed runs including
+the audited native-detail and texture-diagnostic runs. Project overview reports
+visibility `Team`; no visibility change was made. This supersedes the old W&B
+UI-unverified note, but GitHub access for `elvayuhao` is still not fixed.
+
+**Overleaf online update completed and verified, 3 December 2026:** the user
+restored supported Chrome access and enabled the extension's file-upload access.
+The specified live project `6b0e33fd75dd82c20f5ac7a7` was inspected and backed up
+before editing. Its latest user abstract (`Working draft`) was preserved, along
+with authorship, the exact instructor style, existing bibliography and MRI figure.
+Uploaded only `main.tex`, `audited_update.tex` and `diagnostic_tables.tex`. Online
+compilation finished with 0 errors, 0 warnings and 2 underfull-box informational
+messages. The downloaded actual online PDF has 8 pages: main content pages 1–5,
+contributions/AI disclosure/references page 6, appendices pages 7–8. All eight
+rendered pages were visually inspected; no clipping/overlap or unresolved
+references observed. A fresh online source ZIP contains exactly the six intended
+files; every member matches the reconciled local candidate byte-for-byte.
+Read `run_outputs/overleaf_live_merge_20261203.7br2Vk/DELIVERY.json` for before/after
+archive and PDF hashes. This supersedes the historical Overleaf access blocker
+below, not the experiment freeze. The open manual-fragment editor was unchanged.
+
+Formatting, section structure and the current five-page main-content limit are
+verified; the report is NOT submission-ready: the authors must supply the abstract,
+their core interpretation/conclusion, confirm contributions/disclosure and add
+their university emails. These explicit template-required human sections remain
+marked. Completed/failed/gated/untrained experiments and pending new external
+inference are distinguished. No training, paid task, source/test repair, new Git
+push, MRI upload, sharing change or assignment submission occurred. Automation
+remains PAUSED. User reports browser GitHub account `elvayuhao`; private-repository
+access under that identity remains unresolved rather than assumed fixed.
+
+**Manual report and repository-access follow-up:** user authorized copyable
+LaTeX if Overleaf remains inaccessible, then reported a GitHub404. Fresh
+authenticated local Git/API identityLorain777 still reads own private repo200
+and remote commit96885701162da19132d94ce59dff6ef99f9e93a2. Connected GitHub
+plugin is a DIFFERENT account, elvayuhao; actual browser account is unknown and
+user was asked to confirm. Do not infer login identity or change visibility,
+collaborators, ownership or push destination without direction. No new push.
+New final_report_current_20261203/elva_current_update.tex is an additive manual
+merge fragment with latest status/code delivery, not an online replacement.
+Compiled twice and both isolated preview pages visually inspected; existing
+8-pagePDF/7-memberZIP unchanged. Read run_outputs/manual_merge_20261203/HANDOFF.json.
+No experiment/source/test repair, paid task, automation resume or online edit.
+
 **Own repository delivery completed:** code commit
 41f06b6b03f84311bb9d5b14b9c699a491535c32 was pushed once with the unchanged
 pre-push ownership/branch/fast-forward guard. Exact remote branch/HEAD and all536
