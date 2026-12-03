@@ -1,10 +1,23 @@
 # Elva CS230 fibroid segmentation experiments
 
+**Built on [Kuba Hashemian's CS230 repository](https://github.com/thecodingkuba/CS230)**,
+starting from [his original baseline commit `5fa7f8f`](https://github.com/thecodingkuba/CS230/commit/5fa7f8f888c9cc51bee53bf05db074dfe2749a4e).
+His original commits and MIT copyright notice are retained in this repository.
+This is a standalone private continuation, not a GitHub-network fork.
+
 Elva's private experiment checkout, extending the shared baseline by Kuba
 Hashemian. The original commit history and license are preserved. This repository
 contains the current Python code, tests, dashboard source, experiment notes and
 LaTeX report source. It is a frozen partial-results handoff, not a claim that every
 planned experiment is complete.
+
+Kuba's published snapshot supplies the U-Net baseline, 1/3/5-slice input support,
+DropBlock and random skip-hardship variants, plus the original data, loss,
+metrics and training code. All files from that snapshot remain present, with
+some extended by this continuation. Elva's added bottleneck suppression,
+RSC-inspired experiments and audit/orchestration code are extensions, not claims
+to have authored Kuba's baseline. Code availability does not imply that every
+configuration was trained or evaluated in the reported campaign.
 
 ## Current status on 3 December 2026
 
