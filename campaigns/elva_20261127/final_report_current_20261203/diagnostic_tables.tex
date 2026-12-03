@@ -1,0 +1,79 @@
+\clearpage
+\section{Best and final diagnostic metrics}
+Tables~\ref{tab:diagnostics} and~\ref{tab:labeldiag} supplement the Dice summary.
+Best means selected on the same 36 validation patients; final means epoch 12.
+Recall counts annotation-derived 3D components, not clinically adjudicated
+tumors. The overlap rule is at least 10\% of reference voxels. FP components have
+zero reference overlap and include single voxels. Predicted FG is expressed as
+a percentage here, not the fraction used in Table~\ref{tab:native}. Reference
+FG is 0.8946\% on the resized grid. Native-grid results remain separate.
+
+\begin{table}[h]
+\centering
+\caption{Resized-grid suppression, recovered schedule and learning-rate diagnostics.
+Small proxy cutoff: TRAIN Q25 24.5 resized voxels; common denominator 38.
+Study blocks have distinct matched controls and must not be pooled.}
+\label{tab:diagnostics}
+\begin{tabular}{llrrrrr}
+\toprule
+Study / arm & Phase (epoch) & Dice & Recall & Small & FP/patient & FG (\%) \\
+\midrule
+Frozen-BN control & Best (8) & .53246 & 84/176 & 6/38 & 8.11 & .9733 \\
+Random 5\% & Best (8) & .52882 & 83/176 & 6/38 & 7.69 & 1.0216 \\
+RSC 5\% & Best (1) & .52294 & 82/176 & 8/38 & 4.81 & .9716 \\
+Frozen-BN control & Final (12) & .49551 & 76/176 & 6/38 & 4.94 & .9864 \\
+Random 5\% & Final (12) & .48295 & 76/176 & 6/38 & 4.36 & .9890 \\
+RSC 5\% & Final (12) & .49072 & 80/176 & 7/38 & 5.64 & 1.0046 \\
+\midrule
+Archived control & Best (3) & .528682 & 77/176 & 6/38 & 5.2500 & .9592 \\
+Continuous RSC & Best (1) & .520097 & 83/176 & 9/38 & 5.5278 & 1.0423 \\
+Scheduled RSC & Best (3) & .528682 & 77/176 & 6/38 & 5.2500 & .9592 \\
+Archived control & Final (12) & .499836 & 76/176 & 5/38 & 5.4444 & 1.0402 \\
+Continuous RSC & Final (12) & .500012 & 78/176 & 6/38 & 6.0278 & 1.0067 \\
+Scheduled RSC & Final (12) & .501090 & 79/176 & 5/38 & 5.1667 & 1.0061 \\
+\midrule
+LR $10^{-4}$ & Best (3) & .528682 & 77/176 & 6/38 & 5.2500 & .95924 \\
+LR $3{\times}10^{-5}$ & Best (3) & .527103 & 79/176 & 8/38 & 5.1389 & .97767 \\
+LR $10^{-4}$ & Final (12) & .499836 & 76/176 & 5/38 & 5.4444 & 1.04021 \\
+LR $3{\times}10^{-5}$ & Final (12) & .516454 & 82/176 & 8/38 & 5.7778 & 1.00647 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Random-init label-budget diagnostics. Small-proxy TRAIN cutoffs for
+21/51/102/204 patients are 51/22.5/20.75/24.5 resized voxels, respectively;
+the resulting validation subgroups differ. This is not a clinical-size or
+intervention-specific data-efficiency comparison.}
+\label{tab:labeldiag}
+\begin{tabular}{rlrrrrr}
+\toprule
+Patients & Phase (epoch) & Dice & Recall & Small & FP/patient & FG (\%) \\
+\midrule
+21 & Best (5) & .279105 & 103/176 & 28/61 & 23.7222 & 2.0561 \\
+51 & Best (8) & .368490 & 85/176 & 8/35 & 9.4444 & 1.1435 \\
+102 & Best (11) & .374069 & 95/176 & 11/31 & 5.7500 & 1.4314 \\
+204 & Best (12) & .394249 & 79/176 & 10/38 & 3.1667 & .9958 \\
+21 & Final (12) & .186138 & 26/176 & 3/61 & 3.4722 & .3577 \\
+51 & Final (12) & .322906 & 42/176 & 1/35 & 3.3333 & .6936 \\
+102 & Final (12) & .362615 & 59/176 & 3/31 & 2.5278 & .8619 \\
+204 & Final (12) & .394249 & 79/176 & 10/38 & 3.1667 & .9958 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired analyses and limits.}
+For the final label-budget endpoint, subset-minus-204-patient Dice differences
+were $-0.208110$, $-0.071342$ and $-0.031634$, with exploratory paired-patient
+95\% bootstrap intervals $[-0.277917,-0.144084]$,
+$[-0.120835,-0.024974]$ and $[-0.061337,-0.005397]$.
+At selected-best checkpoints, the 51- and 102-patient intervals include zero;
+this does not establish equivalence. All such intervals condition on one trained
+seed/fold and a reused validation set; they exclude training-seed variability and
+selection effects. No held-out-test, clinical or external-generalization claim
+is supported.
+
+\paragraph{Audit versus outcome.}
+Artifact audits establish protocol consistency, not independent human or clinical
+validation. Mean Teacher and the new external evaluation remain unperformed.

@@ -222,3 +222,48 @@ __marimo__/
 # Dataset, preprocessing cache and training outputs
 data/
 runs/
+
+# Isolated workspace ignores
+.venv/
+.secrets/
+wandb/
+runs/
+data/
+*.pt
+.modal/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+outputs/
+artifacts/
+
+# Isolated workspace ignores
+.venv/
+.secrets/
+wandb/
+runs/
+data/
+*.pt
+.modal/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+outputs/
+artifacts/
+
+# Elva campaign additions (preserve the pre-existing ignore rules)
+.conda-env/
+backups/
+campaigns/*/run_outputs/
+
+# Report source is versioned; MRI figures, compiled PDFs, QA and bundles stay local.
+campaigns/*/final_report*/qa/
+campaigns/*/final_report*/*.png
+campaigns/*/final_report*/*.pdf
+campaigns/*/final_report*/*.zip
+campaigns/*/final_report*/*.aux
+campaigns/*/final_report*/*.bbl
+campaigns/*/final_report*/*.blg
+campaigns/*/final_report*/*.fdb_latexmk
+campaigns/*/final_report*/*.fls
+campaigns/*/final_report*/*.out

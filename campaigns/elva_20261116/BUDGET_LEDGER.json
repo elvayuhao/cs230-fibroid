@@ -1,0 +1,49 @@
+{
+  "campaign_id": "elva_20261116",
+  "authorized_additional_usd": 50.0,
+  "operating_cap_usd": 40.0,
+  "reserve_usd": 10.0,
+  "authorization_recorded_timestamp_utc": "2026-11-16T07:53:35Z",
+  "launch_timestamp_utc": "2026-11-16T08:20:44Z",
+  "modal_app_id": "ap-dBZqzNWJAG06JsV6COa0gN",
+  "active_call_conservative_reservation_usd": 0.0,
+  "closed_call_conservative_accounting_charge_usd": 7.166666666666667,
+  "reported_app_metered_usd_at_completion": 0.61271785,
+  "reported_app_cost_note": "Includes app CPU, RAM, A10G and reported egress; excludes separate volume storage and delayed billing updates.",
+  "workspace_metered_usd_after_completion": 11.90615375,
+  "observed_workspace_delta_usd": 0.69709763,
+  "runtime_ledger_location": "umd-fibroid-elva-runs:/elva_campaign_20261116/BUDGET_LEDGER_runtime.json",
+  "prior_workspace_metered_usd_excluded": 11.20905612,
+  "notes": "User authorized $50 ADDITIONAL Modal resource spend from this campaign. Track metered resource cost, not net billed after credits.",
+  "rates_snapshot_usd": {
+    "A10G_per_hour": 1.1,
+    "T4_per_hour": 0.59,
+    "L4_per_hour": 0.8,
+    "CPU_core_per_hour": 0.0473,
+    "memory_GiB_per_hour": 0.008
+  },
+  "policy": {
+    "concurrency_gpus": 1,
+    "gpu_class": "A10G",
+    "hard_timeouts": true,
+    "no_shared_cache_upload": true,
+    "stop_below_operating_cap": true,
+    "outputs_root": "/runs/elva_campaign_20261116"
+  },
+  "w0_candidate": {
+    "path": "umd-fibroid:/runs/standard_s1/fold0/best.pt",
+    "status": "verified_metadata",
+    "model": "standard",
+    "n_slices": 1,
+    "fold": 0,
+    "best_epoch": 68,
+    "best_val_dice": 0.5170988943109904,
+    "load_mode": "warm_start_weights_only",
+    "immutable_source": true
+  },
+  "entries": [],
+  "estimated_spent_usd": 7.166666666666667,
+  "reserved_usd": 0.0,
+  "remaining_unreserved_operating_usd": 32.833333333333336,
+  "local_ledger_note": "Completion snapshot: conservative accounting charge is not actual billing. Runtime volume ledger remains authoritative for job reservations; see RESULTS.md for billing evidence. No further jobs launched."
+}

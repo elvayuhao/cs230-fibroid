@@ -1,0 +1,9 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\title{CS230 Final Project PDF}
+\author{Hao Yu}
+\date{December 2026}
+\begin{document}
+\maketitle
+\section{Introduction}
+\end{document}

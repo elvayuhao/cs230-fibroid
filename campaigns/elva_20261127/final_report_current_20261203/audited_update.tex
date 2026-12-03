@@ -1,0 +1,48 @@
+\subsection{Completed native-detail comparison}
+Both matched arms completed 12 epochs and passed the full artifact audit.
+Best and final coincide at epoch 12 (Table~\ref{tab:native}); no checkpoint
+selection distinction is hidden. Native detail increased component recall but
+also substantially increased false-positive fragments. The paired native-minus-
+reduced Dice difference was $+0.012938$, with an exploratory patient-bootstrap
+95\% interval $[-0.022482,+0.049167]$ (13 improved, 19 worsened, 4 tied).
+This is not an established benefit. The comparison changes input detail within
+the native-grid protocol, not native versus historical resized-grid performance.
+
+\begin{table}[t]
+\centering
+\caption{Native-grid validation, best \emph{and} final (epoch 12 for both).
+Small proxy: TRAIN Q25 $\leq102.25$ native voxels; not clinical size.
+FP includes isolated voxels. FG is the patient-mean foreground fraction.}
+\label{tab:native}
+\begin{tabular}{lrr}
+\toprule
+Measure & Reduced detail & Native detail \\
+\midrule
+Patient Dice & 0.316520 & 0.329458 \\
+Component recall & 82/176 & 92/176 \\
+Small-proxy recall & 4/25 & 4/25 \\
+FP components/patient & 157.4167 & 245.5833 \\
+Predicted FG fraction & 0.007305 & 0.011444 \\
+Reference FG fraction & 0.008997 & 0.008997 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Texture diagnostic and unresolved training}
+A separate TRAIN-only diagnostic used same-image annotated uterine-wall texture
+donors with fixed context selection and three equal-area sham edits. Eight of
+the 12 preserved cases met the complete donor criteria; four were excluded
+rather than relaxing the rules. The 96 energy-matched edits were audited with
+112 frozen-model forwards and no optimizer or validation/test pixels.
+At doses $0.25/0.5/1$, median lesion-minus-sham feature contrasts were
+$-3.3473{\times}10^{-6}$, $+8.0104{\times}10^{-6}$ and
+$+8.4030{\times}10^{-5}$; positive-case counts were $4/8$, $5/8$ and $6/8$.
+These are feature-sensitivity responses, not segmentation accuracy.
+Low-dose negativity, exclusions and unverified anatomy/healthy tissue leave
+Step 4 gated. The original two-editor negative result is unchanged.
+
+Ordinary all-ReLU elementwise inverted Dropout ($p=0.1$ versus $p=0$) has
+\textbf{no full-training efficacy result}: v1 failed before training and v2 is
+unlaunched local preparation (Appendix A). This planned regularizer comparison
+is not a matched bottleneck-channel-ranking test of RSC. Software tests, resource
+smokes and metadata probes are not efficacy experiments.

@@ -1,0 +1,324 @@
+\documentclass{article}
+% The instructor's NeurIPS 2026 style is retained without margin/font changes.
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\newcommand{\pagelimit}{5}
+\newcommand{\teamtodo}[1]{\par\smallskip\noindent\textcolor{blue!65!black}{\textbf{Team review:} #1}\par\smallskip}
+
+\title{Toward Counterfactual-Guided Hardship for\\Uterine Fibroid MRI Segmentation}
+\author{Hao (Elva) Yu \\ Stanford University
+  \And Kuba Hashemian \\ Stanford University}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{Working draft, 30 November 2026; not a submission-ready final report.}
+The verified methods and preliminary results below are provided for team review.
+\textit{To be written by the authors after reviewing the dashboard: one paragraph stating the problem, the controlled comparison, the main finding, and the principal limitation. Do not describe the proposed counterfactual-guided training as completed.}
+\end{abstract}
+
+\section{Introduction}
+We study automatic segmentation of uterine fibroids in sagittal T2-weighted MRI.
+The input is an MRI slice $X\in\mathbb{R}^{1\times H\times W}$; a convolutional
+U-Net outputs a probability map $P\in[0,1]^{H\times W}$ and a binary myoma mask
+$\widehat{Y}=\mathbf{1}[P\geq0.5]$. An adjacent-slice variant receives three
+neighboring images as channels and predicts the center-slice mask. Slice predictions
+are assembled into patient volumes. This is a benign-fibroid segmentation study,
+not a cervical-cancer diagnosis or prevention system.
+
+Our motivating question is whether selectively suppressing heavily used features
+during training can improve lesion segmentation without increasing false positives.
+The longer-term hypothesis is that counterfactual sensitivity could distinguish
+useful lesion evidence from features that should be suppressed. We first establish
+controlled U-Net baselines, evaluate random and gradient-guided suppression, and
+test whether lesion-region edits provide a credible feature-selection signal.
+We also examine normalization, adjacent-slice context, anatomy supervision,
+sampling, learning rate and labeled-data availability.
+
+Current results do not establish a suppression advantage: a frozen-BatchNorm
+control reached validation-selected Dice $0.53246$, compared with $0.52294$ for
+its matched RSC-inspired arm. All reported efficacy numbers below are from one
+development fold and seed. We retain negative results and distinguish completed
+experiments from proposed extensions.
+
+\section{Related work}
+\paragraph{Segmentation and optimization.}
+U-Net combines an encoder--decoder structure with skip connections for biomedical
+segmentation \cite{ronneberger2015unet}. We use a smaller implementation with
+BatchNorm and AdamW \cite{loshchilov2019adamw}, rather than claiming to reproduce
+the original architecture or a state-of-the-art benchmark.
+
+\paragraph{Self-challenging and counterfactuals.}
+Representation Self-Challenging (RSC) suppresses dominant features to encourage
+alternative predictive representations \cite{huang2020rsc}. Our dense binary
+segmentation adaptation uses per-image, class-balanced signed-gradient scores;
+it is not an exact replication of the classification paper. CF-Seg uses
+counterfactual images to improve anatomical segmentation in chest radiographs
+\cite{mehta2025cfseg}. Here the lesion itself is the target: removing it while
+retaining its original segmentation label would be inconsistent. We therefore
+test edit validity before using sensitivity to protect lesion-relevant channels.
+\teamtodo{Add the team's own comparison with the closest uterine-MRI segmentation study, and explain why this controlled baseline is the appropriate starting point.}
+
+\section{Dataset}
+UMD contains 300 patients with sagittal T2-weighted MRI and pixel annotations;
+the version-3 dataset is distributed under CC BY 4.0 \cite{pan2024umd}.
+The acquired project inventory contains 6,845 slices. Myoma is label 3; uterine
+wall and cavity labels are available for an auxiliary task. All 300 cached
+patients were audited. Current continuation pilots use \textbf{204 training,
+36 validation and 60 outer-test patients}. Patient folds are stratified by
+annotation-derived lesion burden; validation is drawn from the four non-test
+folds. These pilots use fold 0 only, \emph{not completed five-fold cross-validation}.
+Their evaluation code does not load the 60 outer-test patients' pixels.
+
+For the resized pipeline, intensities are clipped to the patient's 0.5th--99.5th
+percentiles, then standardized and resized to $256\times256$. Images use bilinear
+interpolation with antialiasing; masks use area-averaged one-hot labels followed
+by an argmax. Paired augmentation applies common rotation ($\pm10^\circ$), scale
+($\pm10\%$), translation, contrast, brightness and Gaussian noise, while preserving
+matching center-slice transformations across input-context conditions. Validation
+has no stochastic augmentation. Image normalization and resizing do not use the
+mask to choose a crop. UMD image/mask pairing uses array indices because some mask
+headers lack reliable geometry; this limits anatomical and physical-size claims.
+
+Continuation studies start from the same archived UMD-trained checkpoint $W_0$
+(initial patient Dice $0.51710$), not an external pretrained encoder. The separate
+label-budget study starts from identical \emph{random} weights, so smaller-label
+conditions do not inherit full-training-set supervision. The one-/three-/five-slice
+input options denote adjacent input channels, \emph{not one/three/five training
+examples per patient}.
+
+An external FUAS archive was also acquired \cite{zeng2026fuas}. Frozen-model
+inference has been saved for 345 T2-folder JPEGs from 14 patients. These cases have
+no segmentation ground truth in our evaluation pipeline; they support only
+qualitative domain-shift inspection, not external Dice or an accuracy claim.
+
+\section{Methods}
+\paragraph{Baseline and objective.}
+The U-Net uses encoder widths $(32,64,128,256)$, paired $3\times3$ convolutions,
+BatchNorm and ReLU, with a symmetric decoder and a one-channel logit head.
+For probabilities $p_j$ and labels $y_j$, training minimizes
+\begin{equation}
+\mathcal{L}= -\frac{1}{N}\sum_{j=1}^{N}
+ [y_j\log p_j+(1-y_j)\log(1-p_j)]
+ +1-\frac{2\sum_jp_jy_j+1}{\sum_jp_j+\sum_jy_j+1}.
+\end{equation}
+The implementation evaluates BCE from logits and the soft-Dice term over the
+whole minibatch. Continuation pilots use fresh AdamW, batch size 16, learning rate
+and weight decay $10^{-4}$, and 12 additional epochs of 291 updates each, unless
+explicitly varied. Later controlled pilots freeze $W_0$ BatchNorm running buffers
+while retaining trainable affine parameters. Checkpoint, split and augmented-input
+hashes are checked rather than assuming that a shared random seed guarantees parity.
+
+\paragraph{Hardship and schedule.}
+The matched 5\% suppression study compares no suppression, random channel masking
+and an RSC-inspired mask at the bottleneck. For each selected image, 13 of 256
+channels are removed; eight of 16 images are selected per minibatch with matched
+gates across random and RSC arms. Inference is unmasked. The scheduled extension
+uses three normal epochs, six RSC epochs and three normal fine-tuning epochs.
+A separate anatomy condition adds wall/cavity supervision; a context condition
+uses three adjacent slices. These are separate hypotheses, not components proven
+to work together.
+
+\paragraph{Counterfactual validity diagnostic.}
+Using fixed $W_0$ and 12 training patients only, we compared ring-median and harmonic
+lesion-region edits with three equal-area uterine-wall sham edits. At three
+energy-matched doses, the design yields 288 edited images. The response is the
+change in bottleneck activations, not Dice. Hypothetical edited tissue is not
+verified healthy tissue. A credible lesion-specific signal is a prerequisite for
+counterfactual-guided protection; it is not assumed from visually plausible edits.
+
+\paragraph{Label budget and native detail.}
+The random-initialization study uses nested 21/51/102/204 labeled training patients,
+normal trainable BatchNorm and AdamW learning rate $10^{-3}$, with the same
+$12\times291$ updates. Smaller subsets consequently repeat more often. A separate
+native-detail pilot compares native $256$-pixel patches against the same footprints
+reduced to $128$ pixels and upsampled to $256$ before common augmentation. Both use
+image-only, full-image sliding-window inference. This pilot remains pending full
+artifact verification; native-grid scores must not be pooled with resized-grid
+scores as a matched resolution effect.
+
+\section{Experiments and Results}
+\subsection{Evaluation protocol}
+The primary overlap measure is the mean of patient-volume hard Dice scores, not
+the mean slice score. We also report reference-component recall, small-component
+proxy recall, false-positive (FP) components per patient and predicted foreground
+burden. A 3D face-connected reference component is detected if at least 10\% of
+its voxels overlap prediction. FP components have no reference overlap and include
+single voxels. The small proxy is the training-set 25th percentile of component
+voxel counts (24.5 resized voxels for the full training subset), not a clinical
+size threshold. These component rules do not independently establish lesion-level
+clinical sensitivity.
+
+Validation-selected best checkpoints and final epoch 12 are reported separately.
+The starting checkpoint is eligible for best selection. All comparisons reuse the
+same 36 validation patients; selection bias and training-seed uncertainty remain.
+Results from different training protocols are not a single pooled leaderboard.
+
+\begin{table}[t]
+\centering
+\caption{Completed comparisons on the resized grid. Each block has its own matched control. Values are patient-mean validation Dice. The recovery RSC arms ran in a different container with verified common inputs and environment, not one uninterrupted five-arm job.}
+\label{tab:continuation}
+\begin{tabular}{llrr}
+\toprule
+Study & Condition & Best & Final \\
+\midrule
+Frozen-BN suppression & Control & 0.53246 & 0.49551 \\
+ & Random 5\% & 0.52882 & 0.48295 \\
+ & RSC-inspired 5\% & 0.52294 & 0.49072 \\
+\midrule
+Paired continuation / recovery & Control & 0.52868 & 0.49984 \\
+ & Anatomy auxiliary & 0.52598 & 0.48935 \\
+ & Three-slice context & 0.52637 & 0.50033 \\
+ & Continuous RSC & 0.52010 & 0.50001 \\
+ & Scheduled RSC & 0.52868 & 0.50109 \\
+\midrule
+Learning-rate-only & $10^{-4}$ control & 0.52868 & 0.49984 \\
+ & $3\times10^{-5}$ & 0.52710 & 0.51645 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verified observations for team interpretation}
+Neither 5\% suppression arm exceeded its matched control on best or final Dice
+(Table~\ref{tab:continuation}). At selected-best checkpoints, control detected
+84/176 reference components and 6/38 small-proxy components with 8.11 FP/patient;
+RSC detected 82/176 and 8/38 with 4.81 FP/patient. Thus individual metrics move in
+different directions. Scheduled RSC's best checkpoint occurred at epoch 3,
+\emph{before suppression began}, and its predictions match the control exactly.
+Its final Dice difference was $+0.00125$ with an exploratory paired-patient
+bootstrap 95\% interval $[-0.00598,0.00846]$. The lower-learning-rate final
+difference was $+0.01662$, interval $[-0.01044,0.05070]$; FP/patient increased from
+5.44 to 5.78. These intervals are conditional on one fold/seed and do not account
+for repeated validation-driven development.
+
+An earlier 25\% importance-suppression pilot deteriorated markedly. Training-only
+BatchNorm recalibration, without changing model parameters, increased its Dice
+from $0.1538$ to $0.4233$. This motivates a normalization diagnostic, not proof that
+suppression is beneficial. A sampling pilot obtained final Dice
+$0.49864/0.49205/0.50995$ for slice-uniform/patient-uniform/lesion-balanced sampling;
+its exploratory paired intervals included zero.
+
+\begin{table}[t]
+\centering
+\caption{Random-initialization label-budget study; fixed validation set and update budget. Recall and FP are final-epoch values. This does not test counterfactual data efficiency.}
+\label{tab:labels}
+\begin{tabular}{rrrrr}
+\toprule
+Labeled patients & Best Dice & Final Dice & Component recall & FP/patient \\
+\midrule
+21  & 0.27911 & 0.18614 & 26/176 & 3.47 \\
+51  & 0.36849 & 0.32291 & 42/176 & 3.33 \\
+102 & 0.37407 & 0.36262 & 59/176 & 2.53 \\
+204 & 0.39425 & 0.39425 & 79/176 & 3.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:labels}, more labeled patients correspond to higher final Dice
+under this fixed training budget. The small-proxy cutoff is derived separately
+for each labeled subset, so its subgroup recall is not directly comparable across
+the four arms. The random-init results are not a regression relative to
+$W_0$-initialized continuation: initialization, learning rate and BN policies differ.
+
+All six median lesion-minus-sham feature-sensitivity contrasts were negative in
+the energy-matched edit diagnostic (two editors, three doses). The tested edits
+therefore did not supply the intended positive lesion-specific signal. Protected
+counterfactual-guided training and learned healthy-tissue generation have not been
+run; this is an explicit validity gate, not a completed method with missing scores.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\linewidth]{qualitative_examples.png}
+\caption{Input, reference mask, prediction and error map for the frozen-BN control's best checkpoint (epoch 8, threshold 0.5). The first three validation patients in fixed order are shown at their largest-reference slice; they are not representative of all lesions. The second displayed slice is missed entirely (TP=0, FN=270), while the third has slice Dice 0.957. Slice Dice is not patient-mean Dice. Images: UMD \cite{pan2024umd}; overlays: our experiment.}
+\label{fig:qualitative}
+\end{figure}
+
+\paragraph{Qualitative inspection and outstanding results.}
+Figure~\ref{fig:qualitative} shows why an average score is insufficient: high overlap
+on one large visible region coexists with a complete miss on another slice.
+This image alone does not identify the missed region's histology, anatomical
+subtype or causal failure mechanism. Separate dashboard tabs retain all available
+validation slices, inputs, annotations, predictions and error maps, with best/final
+checkpoint selection. External FUAS panels are separated and labeled as lacking
+ground truth. Native-detail training and its full output audit are still in progress;
+the optional Mean Teacher extension has only local implementation/tests, not a
+completed patient-data experiment.
+
+\teamtodo{After reviewing the same patients across methods, write your own explanation of the most important failure pattern and which result changed your hypothesis. State what the evidence supports and which explanations remain untested.}
+
+\section{Conclusion, Future Work and Code}
+\teamtodo{Write the final conclusion yourselves after the remaining audit and dashboard review. Address whether the evidence supports the original hardship hypothesis, why the counterfactual validity gate matters, and what an independent evaluation would need.}
+The immediate work order is: (1) finish and verify the running native-detail
+comparison; (2) inspect matched success/failure cases and finalize the report's
+interpretation; (3) review the already saved external outputs and apply a frozen,
+documented checkpoint to compatible additional data. Any use of unlabeled data for
+training must be evaluated separately from zero-shot transfer. Additional folds,
+seeds, reliable physical-size evaluation and a genuinely independent final test
+remain necessary before generalization claims.
+
+Code: \href{https://github.com/thecodingkuba/CS230}{shared baseline repository};
+\href{https://github.com/Lorain777/cs230-fibroid-elva}{Elva's continuation repository}.
+The local continuation checkout contains work not yet pushed; these links are not
+a claim that every local experiment is already publicly reproducible.
+Results: \href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid}{Elva's private W\&B project}.
+
+\clearpage
+\section{Contributions}
+\textbf{Draft attribution to confirm together.}
+Kuba Hashemian developed the shared baseline implementation and proposed the
+counterfactual-guided hardship research direction. Hao (Elva) Yu proposed comparison
+experiments, used Cursor-assisted implementation to run them, and analyzed the
+outputs. Automated assistance also implemented tests, performed artifact checks,
+organized W\&B/dashboard evidence and assembled this factual working draft.
+\teamtodo{Confirm the final division of implementation, experiments and writing; add university email addresses and any human acknowledgments. Do not describe AI-generated implementation as individually hand-written code.}
+
+\section{AI Disclosure}
+\textbf{Draft disclosure for author confirmation.} Cursor and OpenAI ChatGPT/Codex
+were used for coding/debugging, test and audit scripts, experiment orchestration,
+literature lookup, technical explanations, dashboard preparation, and organization
+of this partial report. AI-assisted artifact audits are not independent human,
+radiological or clinical review. The abstract, core interpretation and conclusion
+remain for the authors to write and verify in accordance with the course's policy;
+this document is not ready for submission unchanged.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+\medskip
+{\small\bibliographystyle{plainnat}\bibliography{references}}
+
+\appendix
+\section{Original plan: honest completion map}
+\begin{tabular}{p{.23\linewidth}p{.70\linewidth}}
+\toprule
+Step & Current status \\
+\midrule
+1. Baselines & 2D baseline and matched three-slice comparison completed. Full five-fold/seed replication and a matched five-slice extension are not reported here. \\
+2. Hardship & Random/importance/RSC-inspired suppression completed. Dropout exists in the shared code; a complete matched dropout result is not verified in this draft. \\
+3. Counterfactuals & Two simple editing constructions and energy-matched sham diagnostics completed; learned healthy-tissue generation is not completed. \\
+4. Guided hardship & Not trained: edit-validity gate failed to support the intended feature-selection signal. \\
+5. Adaptive training & Normal--RSC--normal schedule completed; this is not counterfactual-guided adaptive training. \\
+6. Data efficiency & Random-init 10/25/50/100\% label-budget baselines completed; intervention-specific data-efficiency benefit remains untested. \\
+\bottomrule
+\end{tabular}
+
+\paragraph{Evidence links.}
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/j92gg8w1}{Frozen-BN suppression};
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/fu57cgpo}{counterfactual diagnostic};
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/7316eed660bd}{RSC schedule};
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/640d4bf12ab9}{learning rate};
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/95703def2add}{label budget};
+\href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/77434kbl}{external qualitative examples}.
+These are our experiment records, not research-paper citations. Failed/cancelled
+runs and the earlier context comparison with unequal input streams remain excluded
+from accepted comparison tables and preserved in the campaign record.
+\end{document}

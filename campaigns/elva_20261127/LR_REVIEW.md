@@ -1,0 +1,14 @@
+# LR diagnostic v1 — prelaunch review
+
+Reviewed the new wrapper, Modal entrypoint and launcher separately from the test results. The training source digest remains `4014c054a0044e233a8ad0ab4eef8217f2f0c5cb7e545c9ab6478ba7d2754540`. Neither the original algorithm nor historical audit guards are modified. This is not a second-reviewer claim.
+
+- Both arms use the exact ordinary-control training loop, with raw W0 and fresh optimizer. Only learning rate and descriptive execution metadata differ. Lower LR is 3e-5, not a new architecture or suppression method.
+- CPU integration tests actually optimize both rates, confirm the 1e-4 control reproduces archived fixture weights/optimizer/RNG and the 3e-5 weights differ, check optimizer LR, frozen BN, W0 eligibility, no test pixels, complete exports, and exact recorded inputs. Corrupted streams, wrong rates, unrelated config changes, incomplete provenance and escaped paths fail closed.
+- Full source regression suite must pass; its exact JUnit digest and count are bound in the machine-readable review. The launcher additionally checks own checkout/branch/origin/profile, remote reference hashes, main environment, no active job, no existing identity/output, the existing budget ledger and an explicit narrow authorization. The old campaign hold remains unresolved for other launchers.
+- Both new arms run sequentially in one container. All12 deterministic training streams are checked against preserved control before optimization, and actual recorded streams are checked after each arm (including new-arm versus new-arm). No monkeypatch and no fabricated reference config to bypass the legacy same-LR restriction.
+- Epoch12 Dice is the prespecified primary endpoint. Validation-best is secondary and includes epoch0. An apparent best-score gain alone is insufficient. Need full independent checkpoint/probability/BN/split/stream/metric audit before a comparison claim.
+- Modal timeout5400+startup300, A10G/4CPU/16GiB maxima, retries0, detached, immutable output root `elva_campaign_20261127/lr_diagnostic_v1`. Reserve $3.666667 from the SAME ledger; no budget reset. Startup failure must be preserved and reconciled; no automatic retry.
+- Billing API is accessible. Nov2026 workspace snapshot: metered cost $16.24634530; billed cost $0, with credits -$15.53 plus storage/egress allowances. This is workspace cycle accounting, not the experiment ledger, remaining credit balance or a guarantee of future admission. No billing setting was changed.
+- Remote training sink writes only Elva W&B, full validation-slice tables and final/secondary-best summary fields. No external unreviewed image uploads. Existing local dashboard and historical tabs must remain separate from this new pilot.
+
+After launch freeze these execution files. Continue only monitoring, local result retrieval and audit/dashboard helpers. Do not launch another paid app from the monitor.

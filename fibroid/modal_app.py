@@ -50,19 +50,15 @@ def _run(cmd: list[str]) -> None:
 
 @app.function(volumes={str(MOUNT): volume}, timeout=60 * 60)
 def upload_cache(local_cache: str = "data/umd/cache256"):
-    """Copy a local cache directory into the Modal volume."""
-    import shutil
+    """DISABLED: previously deleted/replaced the shared remote cache.
 
-    src = Path(local_cache)
-    if not src.exists():
-        raise FileNotFoundError(f"Local cache not found: {src}")
-    if CACHE.exists():
-        shutil.rmtree(CACHE)
-    shutil.copytree(src, CACHE)
-    volume.commit()
-    n = len(list(CACHE.glob("*.npz")))
-    print(f"Uploaded {n} cached patients to {CACHE}")
-    return {"patients": n, "cache": str(CACHE)}
+    Use existing ``umd-fibroid:/cache256`` read-only. Elva outputs go to
+    ``umd-fibroid-elva-runs`` via ``fibroid.modal_campaign``.
+    """
+    raise RuntimeError(
+        "upload_cache is disabled because it recursively deletes the shared "
+        "Modal cache. Use fibroid.modal_campaign with the existing cache."
+    )
 
 
 @app.function(

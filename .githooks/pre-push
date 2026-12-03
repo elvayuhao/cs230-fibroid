@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ALLOWED_URL="https://github.com/Lorain777/cs230-fibroid-elva.git"
+ALLOWED_SSH="git@github.com:Lorain777/cs230-fibroid-elva.git"
+ALLOWED_BRANCH="elva/cs230-uterine-fibroid"
+remote_name="$1"
+remote_url="$2"
+if [[ "$remote_url" != "$ALLOWED_URL" && "$remote_url" != "$ALLOWED_SSH" ]]; then
+  echo "PUSH BLOCKED: remote URL '$remote_url' is not the isolated private repo." >&2
+  echo "Allowed: $ALLOWED_URL" >&2
+  exit 1
+fi
+# Verify live remote URL matches configured origin
+live=$(git remote get-url "$remote_name")
+if [[ "$live" != "$ALLOWED_URL" && "$live" != "$ALLOWED_SSH" ]]; then
+  echo "PUSH BLOCKED: git remote get-url $remote_name => $live" >&2
+  exit 1
+fi
+while read -r local_ref local_sha remote_ref remote_sha; do
+  branch="${remote_ref#refs/heads/}"
+  if [[ "$local_sha" == "0000000000000000000000000000000000000000" ]]; then
+    continue
+  fi
+  if [[ "$branch" != "$ALLOWED_BRANCH" ]]; then
+    echo "PUSH BLOCKED: branch '$branch' not allowed (only $ALLOWED_BRANCH)." >&2
+    exit 1
+  fi
+  if [[ "$remote_sha" != "0000000000000000000000000000000000000000" ]]; then
+    # reject force-push: remote sha must be ancestor of local
+    if ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+      echo "PUSH BLOCKED: non-fast-forward / force-push rejected." >&2
+      exit 1
+    fi
+  fi
+done

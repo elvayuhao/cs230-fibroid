@@ -1,0 +1,5 @@
+# Exact prompt used — Stage 1 BN recalibration (2026-11-16)
+
+```
+Continue Elva’s MRI research in THIS isolated repository only: /Users/elvayu/cs230-fibroid-elva. Read campaigns/elva_20261116/CURSOR_NEXT_STEPS.md fully and campaigns/elva_20261116/RESULTS.md. Follow shared safety/budget/provenance rules and implement ONLY Stage 1: training-only BatchNorm recalibration diagnostic on immutable W0 and completed A/B/C checkpoints. This is a new sequential experiment, not a relaunch of the completed pilot. Stage 1 has detailed implementation, W&B logging, tests and one bounded Modal launcher specifications in that file. Use .conda-env/bin/python and .conda-env/bin/modal. Existing 18 tests should remain passing. Never touch /Users/elvayu/CS230, Kuba’s GitHub/W&B, shared cache, old checkpoints, billing settings or unrelated files. Preserve dirty user work. No git push. Implement and run local tests now, then STOP before any paid GPU launch and show the command for my independent review. Do not start Stage 2 until I send the next prompt. Save an execution note and the exact prompt used with test evidence in campaigns/elva_20261116.
+```

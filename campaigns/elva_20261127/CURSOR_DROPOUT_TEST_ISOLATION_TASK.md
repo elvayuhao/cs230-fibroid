@@ -1,0 +1,19 @@
+# Dropout full-suite import-isolation repair — LOCAL TESTS ONLY
+
+**Ownership update:** Cursor's new request remained at "Taking longer than expected" without reading/creating the new files. Main explicitly stopped the turn and cleared the unsent/recovered prompt via UI. Cursor write lease is REVOKED; Main is implementing this narrowly scoped test-only repair. Do not resume older queued source repairs. Production source remains frozen.
+
+The live-wiring lease is RELEASED and Main accepted its 253-case local integration. Main full repository run is complete: 2137 cases, 2115 passed, 22 failed, zero errors/skips, XML `run_outputs/dropout_fullrepo_20261202T205100_tests.xml` SHA `4d40bfd8f61a4c586a3f776d4e2a510c765f7b1e719280e6f08c5490851ea39d`. All 186 image/host/test/fibroid hashes stayed unchanged. No paid launch.
+
+## New exclusive lease
+
+Writable ONLY: NEW `tests/dropout_import_isolation.py`, NEW `tests/test_dropout_import_isolation.py`, existing `tests/test_dropout_live_submission.py`, existing `tests/test_dropout_budget150_integration.py`, NEW `CURSOR_DROPOUT_TEST_ISOLATION_PROGRESS.md`. Unique compact own-campaign JUnit/basetemp allowed. Main will separately attach your reviewed fixture to its own `tests/test_dropout_live_supervisor.py`; do NOT edit that or any other Main/old test. ALL production sources remain read-only, including live submission/transport/dispatch/launcher and completed scientific/budget sources. No assertion removal/weakening/xfail, no production guard bypass, no global conftest change, no subprocess test-list filtering.
+
+## Actual evidence / repair
+
+Full-suite collection imports legacy fibroid Modal modules. The three budget integration host cases expect a clean offline process but have no isolation fixture. Existing accepted transport/dispatch tests have explicit test-only module isolation. Preserve strict production refusal when Modal is preloaded; fix the TEST environment, preferably fresh NoModal child execution for these cases, or a precisely scoped fixture that restores the exact prior module objects after inert test execution (never import real SDK).
+
+The actual staged live loader intentionally replaces `campaigns.elva_20261127.*` and `fibroid.*` module objects plus parent-package attributes. Current live tests leak these staged objects after completion. Full-suite traces then show wrapper contract imported from `...test_public_live_mode_reaches_0/bundle/stage/...`, importlib.reload fails because the original module is no longer sys.modules[name], and later paired augmentation / Stage3B monkeypatches hit different objects. Repair TEST-only cleanup preserving original sys.modules object identities AND parent-package attributes, sys.path, on both success and exception. Snapshot before test; remove only new targeted test imports on exit, restore exact originals. Do not hide contamination already present at entry or weaken source-origin tests. The fixture must work for helper calls from Main supervisor too; expose a reusable opt-in pytest fixture.
+
+Add real regression tests for restoration of module identity, parent attributes (including attributes absent initially), path cleanup, and exception paths; test actual staged loader import followed by original contract/worker/fibroid imports/reloads/monkeypatch visibility, not metadata-only. Use inert SDK only. Keep assertions in all existing tests unchanged unless a fixture signature/pytestmark is required. Source hashes must not change.
+
+Run compact affected modules first; Main owns the full repository rerun. Use `.conda-env/bin/python`, explicit unique seconds-level `--basetemp` and `--junitxml` under this campaign. Apply_patch only. No live SDK/network/build/spawn, real ledger or MRI reads/writes, Git/settings/deletions/subagents/Explorer. The budget amendment is ALREADY verified, do not rerun. Hand off exact changed test files/hashes and report, mark LOCAL ONLY/RELEASED. No launch or efficacy claim.
