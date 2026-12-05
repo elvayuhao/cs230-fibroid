@@ -1,6 +1,897 @@
 # Durable execution state — 2026-11-27
 
+## Actual online Overleaf update delivered — 4 December 2026, 16:08 PST
+
+User explicitly requested updating the online project to current verified results.
+Supported native Stanford Chrome access succeeded. Downloaded current six-file
+source before writing; all members matched the15:15 backup, so no intervening
+user edits were overwritten. Replaced only main.tex and audited_update.tex.
+The template, references, diagnostic tables and existing MRI image stayed exact;
+no new MRI upload, sharing change, Git push or assignment submission occurred.
+Online report now includes the proposed abstract/conclusion/contributions,
+seven completed-training provisional rows, explicit incomplete/audit status,
+corrected historical-test limitation, sham-control explanation, and actual
+elvayuhao/cs230-fibroid repository link. Authors must still review the proposed
+wording and contributions; upload is not author approval or experiment acceptance.
+
+Status cutoff is actual16:03:35PST: sham10/12 with2910updates; randomunstarted;
+seven arms trained, no aggregate audit/failure/completion marker. Table numerical
+values remain the seven source-checked completed rows. Existing trainingPID66745
+continues unchanged. Do not chase each epoch by treating this dated report as live.
+
+Online compile succeeded:0errors/0warnings/2typesetting-info entries. Downloaded
+the actual compiled PDF and read back the six saved source members: all equal
+the intended local bytes. Visually inspected all10pages; main text remains5pages,
+conclusionpage5/contributionspage6; no clipping/overlap or missing citations seen.
+MainSHA295876275de37ec9f967baba2e7ea2410104f54f68c961204a8e5c013874ca7e;
+resultsSHA8fd106dec72f00b87d1d7646727ad31bc69217f145e1ef51ddc1139f99c6a268;
+onlinePDFSHAbcd774438a491ff0e4edd6727dc905d570e64ba35f38bca35e33a287b1288182.
+Evidence: run_outputs/overleaf_latest_20261204T1603/{BEFORE,MERGE_PLAN,READBACK,
+ONLINE_DELIVERY}.json, both exact sourceZIPs, online_compiled.pdf and10QA images.
+This supersedes older 'online unchanged/not uploaded' notes, not pending training,
+full-study audit, external evaluation, author confirmation or post-audit code push.
+
+## Acceleration feasibility check — 4 December 2026, 15:51 PST
+
+User asked faster completion of Steps4/5. Read-only OS/source inspection only:
+same PID66745 active,sham8saved,AC100%,23.334GiBfree. Actual top reports training
+MEM39G/CMPRS29G on18GiBphysicalRAM,system swap25241MiB; these are not39GiB
+physical RAM. WindowServer7275M; other large apps remain. No recorded thermal
+or performance warning. Memory pressure is material, but its growth/root cause
+and exact speed impact are not established. Prior4–6h training estimate remains
+conditional and may lengthen. Current actual path fixesMPS/runtime and freezes
+sources; no safe live backend/batch/precision/epoch change or unreviewed parallel
+dispatch was made. No cache purge/debugger injection/process kill/restart.
+Avoid additional heavyweight QA/tests/rendering while it trains; report draft
+QA already passed. User can save and quit unused apps to free resources; this
+cannot guarantee a particular speedup. Deadline report remains independent of
+waiting for all training/audit, with unfinished work labeled.
+
+## Runtime estimate from actual progress — 4 December 2026, 15:42 PST
+
+User asked remaining time. Same PID66745 is active, AC100%,24.338GiBfree;
+no root/study FAILED or aggregate audit/completion marker. Sham epoch8 saved
+15:33:36,2328updates,Dice.49681085294904154,epochseconds1815.4171295.
+Epoch9 is underway;10–12 follow, then random schedule0–12. CF12 remains trained.
+Recent active epochs6–8 take~29.6minutes each; normal-phase epochs historically
+~7–8minutes. Extrapolation gives roughly4.4h remaining training before extra
+finalization/slowdown. User-facing range4–6h(~20:00–22:00PST),NOT an audit or
+all-experiments completion guarantee. Full nine-arm audit and independent
+acceptance follow; ordinary Dropout and other missing comparisons are outside
+this estimate. Keep22:00 report evidence-freeze target and report incomplete
+work honestly if needed. No restart, source change, extra job or settings edit.
+
+## Milestone reconciliation and author-requested draft — 4 December 2026, 15:26 local
+
+User requested a proposed abstract/conclusion/limitations and evidence-based
+Kuba/Elva attribution for review. Read current native Google Docs: original
+Nov11 milestone (1G4QADS88W7MxjlN74LhOt1aertWE-d2hRmn2Yh4d_UU), Nov20
+research briefing (1uG9vVa3INYoqbuOQsHEApns3E6Dx4-hxegfptgqporU), and Oct13
+proposal. Read-only evidence and exact document paragraphs are saved in
+run_outputs/kuba_milestone_attribution_readonly_20261204.json. Fresh public
+GitHub tree at5fa7f8f888c9cc51bee53bf05db074dfe2749a4e is untruncated,11files.
+Published code contains baseline and initial DropBlock/skip suppression, no
+Step3 implementation found. This does not exclude unpublished work or prove all
+experiments finished. Original milestone records3fold0 standard baselines and
+counterfactuals as future work; later briefing records Elva's Cursor-assisted
+Stage3B. Do not automatically credit all remaining steps as completed by Elva.
+
+Important evaluation correction: historical team outer-test scores were already
+viewed in the milestone. Current pilots exclude those patients, but cannot call
+them a pristine independent final test. Both occurrences in current main.tex
+were corrected. No test pixels/weights were accessed.
+
+Stanford Chrome profile now supports native access to the specified Overleaf.
+Current online source was downloaded/backed up15:15local: run_outputs/
+overleaf_deadline_20261204/online_before.zip SHAea44771628d9fe96d453b932231d6c0a8de27f44f97b333f7b31553042031266;
+six source members match prior accepted online snapshot. NO subsequent upload.
+Local main.tex now contains a proposed abstract/conclusion/contributions at
+user request, pending author revision/confirmation, not new independent review.
+Main SHA8bdb24db3367497f26fc7c88f1d1226a2dbbbdbc5eca392e590d7ba58e1f497c;
+PDF SHA49928489350dd5638348b3cf6d78ae39f9a6c8571d5b05203c567e4add8e4034.
+Built-in compile and latexmk succeeded;10total/5main pages visually inspected,
+2underfull warnings,no undefined references/overfull/error. Prior numeric and
+source-binding reviews remain scoped to their old exact bytes; no fabricated
+acceptance for new author wording. Historical ZIPs remain stale candidates.
+
+At15:25:43 current training latestsham7/12,CF12trained,randomunstarted; same
+PID66745 remains active, no restart/source change.25.354GiBfree. All372frozen
+inventory entries verified unchanged before report edits. Report numeric table
+remains explicitly14:57snapshot(sham6),not a claim of latestlive completion.
+Continue existing70542/8089/63288 only. All9arm audit, missingDropout, newexternal,
+online final delivery and post-audit ownGitHub push remain outstanding.
+
+## Submission deadline takes priority — 4 December 2026, 14:55 local
+
+User now needs the Overleaf submission before tonight's midnight and cannot wait
+indefinitely for every remaining experiment. Continue the existing training and
+W&B mirror, but prepare an honest current-results report concurrently. Main's
+operational target is to freeze report evidence by22:00PST on4December and use
+the remaining two hours for author review, online compilation, number/citation/
+layout verification and saved-source readback. Midnight is2026-12-05T08:00Z.
+This supersedes waiting for all experiments before preparing/updating the report;
+it does not authorize false completion, fabricated significance, stopping or
+relaunching the current run, or new unreviewed paid jobs. Keep uncompleted and
+unaudited arms explicitly labeled. Ordinary Dropout has no full efficacy result;
+do not promise the historical~11h pair plus launch review can finish tonight.
+
+Actual14:55:03 observation: PID66745 still active; sham latest6/12, CF12trained,
+random schedule unstarted. No root/study failure or full audit/completion marker.
+Mirror63288 queued sham0-6; latest queued row is not remote acceptance.27.573GiB
+free and AC100%. No source changes or repeated dispatch.
+
+Read-only memory diagnosis at14:53:44: vmmap reports33.0G process footprint/peak,
+5.3G resident regions,27.8G swapped region accounting,24.0G swapped malloc zone,
+on the18GB M3 Pro machine. Region accounting is not physical RAM or OS swapfile
+usage. This supports64GB as a headroom target, not proof of the maximum or a
+fastest-hardware guarantee; increasing footprint remains unexplained. No debugger
+injection/cache purge/batch change/live setting edit/process termination/cloud
+migration occurred. InstalledTorch2.5.1 inspected as package metadata/text only.
+
+Chrome currently exposes only its profile picker; browser adapter is unavailable.
+Native Chrome access works, but three profiles are namedHao. User was asked which
+profile owns the Overleaf login while offline report preparation proceeds. No
+current online source backup/write yet. The prior accepted online snapshot is
+run_outputs/overleaf_step45_update_20261203/ONLINE_DELIVERY.json (9pages/5main),
+not authority over newer user edits. Preserve the open local TeX editor and
+current author writing. The old template download directory is now absent; do
+not invent a fresh policy verification from that missing directory.
+
+## Sham halfway through12 epochs — 4 December 2026, 14:35 local
+
+Same execution saved sham epoch6 at14:34:23,1746updates,291activebatches,
+Dice.5086635181103183,loss.11718952143724841,beststill3/.52859034335442,
+state3b0705e41cce447de2728331990608d535d288a25e5c45e1bace3170335a4a14.
+This epoch1779.18728seconds; no speed improvement established after user closed
+unused apps. Mirror queued0–6; terminal readback/audit still pending. At14:35:36
+22.566GiBfree/no root or study failure. CF12done,sham6/12,randomunstarted.
+All source/test files remain frozen, no repeated dispatch or new cloud action.
+
+## Sham5 saved; user closing unused programs — 4 December 2026, 14:06 local
+
+User replied “我先关闭不用的程序”; this is not deletion permission and does not
+pause/stop/restart the run. Same PID66745 saved sham epoch5/1455updates,
+Dice.485557781191362,loss.11772822452984315,elapsed1635.046643seconds,
+state59319464afc98bf6cdc5f5e4a129337c0438f30a78a126d681ff70d93239998e.
+Mirror queued epoch5; no fresh terminal acceptance yet. At14:05:33, actual top
+reports training MEM27G/CMPRS18G, physical17Gused,247Munused; swap21833MiB,
+disk about25GiBfree. Some applications disappeared from top list, but memory
+pressure remains high; do not assert the next epoch is faster before observing.
+Read-only inspection of frozen training/suppressor source made no changes and
+does not establish a leak/root cause. Original reviewed settings/guards remain.
+
+## Actual local memory pressure; execution continues — 4 December 2026, 14:00 local
+
+User asked whether all Kuba training is finished. Answered honestly: no; Step4
+continuous arms trained/pending audit; Step5 sham4/12,randomnotstarted; ordinary
+Dropout still missing. Same PID66745 active, no root/study failure,22.319GiBfree
+at13:59:41. Read-only top at13:59:57 reports training process MEM25G/CMPRS16G
+on18GiBphysicalRAM; WindowServer6695M. OS swap22078.75MiBused. Saved
+step45_completion_resource_observation_20261204T135957.json. Current active
+epoch slower; no reliable prior ETA. This is actual pressure, not proof of a
+deadlock or sole cause. User optionally asked to close unused apps/tabs; no reply
+yet, training continues regardless. Main has not killed apps/training, changed
+settings/batch/guards, or deleted files. Continue70542/8089/63288, never relaunch.
+
+## Sham active phase progressed; visible W&B rows checked — 4 December 2026, 13:40 local
+
+Same PID66745 has saved sham epoch4/1164updates,291activebatches, Dice
+.5064751786665259, trainloss.11920649120488118, elapsed1209.85746seconds.
+State SHA6a793d20b54fe3c5bff5efde03a7f8cd91c7302d9d5028652eff4e0f722efb20.
+No restart; the slower active phase is progressing. Final/best aggregate tests
+and audit remain pending. No remaining-time guarantee from old estimates.
+
+The sole mirror queued sham0–4. Separate actual private W&B readback verified
+every numeric/provenance field for visible0–3; epoch4 was not yet visible.
+Receipt step45_completion_sham_schedule_partial_readback_visible_20261204.json
+SHA9da9b628e37ccd5ba514b6c7bc5dfb973c76578f2ddf91255af22d8e71995be9.
+Initial expected0–4 assertion failure (exec55815exit1) is preserved separately;
+follow-up exec11852exit0 records actual visibility, never full-sync acceptance.
+No republish/summary mutation/retry of training. Keep terminal all13-row strict
+readback and terminal-status check after each arm mirror actually finishes.
+
+## Future host text review complete; current run still active — 4 December 2026, 13:35 local
+
+Same authorized Cursor reviewer returned DRAFT_NO_STATIC_BLOCKER for the revised
+inert patch SHA148dfb90ad3c5b2b4ed336abf79ad2168bb9becf7fb53f8a314ccf4b084a1459,
+105984bytes,888/729/217future lines. Initial two static blockers/verdict retained
+in dropout_host_v3_static_draft_review_initial_20261204.json; new receipt
+dropout_host_v3_static_draft_review_revised_20261204.json binds the actual verdict.
+The historical fixture is now local to the future test and the raw pytest XML
+is preserved/rebound and copied through the same exclusive owned artifact writer.
+This is TEXT STATIC REVIEW ONLY: no3actualfiles/apply/import/compile/tests,
+no source/fullsuite/resource/paid-launch acceptance. All372current entries remain
+frozen; no source changes until current execution exits and audit is preserved.
+
+Training PID66745 remains active at13:34:32, no root/study FAILED. Latest saved
+sham epoch3 was13:17:19; epoch4 still computing. Actual AC100%,25.289GiBfree.
+Read-only OS diagnostics show18GiB RAM and19205MiB swap used; no recorded thermal
+warning. Heavy swap is an observed resource concern, not a proven sole cause.
+Earlier~3h estimate is no longer reliable. No process restart/kill/settings
+change/deletion; existing deadline/disk guards unchanged. Keep observing the
+original70542 execution and8089 progress observer, sole63288 W&B mirror.
+
+## Inert future host draft submitted for static review — 4 December 2026, 13:21 local
+
+Same Step4/5 completion PID66745/session70542 continues; sham schedule has saved
+epoch3/873updates, Dice.52859034335442, loss.11823759394413008. AC100% and
+27.75GiB free at the latest checks. CF full numeric readback is already accepted;
+mirror63288 continues without restart. No aggregate completion or new training.
+
+Main created ONLY the allowed inert text artifact
+run_outputs/dropout_host_v3_candidate_20261204.patch,101393bytes,SHA
+e96bb3f9c75aa679843c791bc2a82089a1dc133ea28954b2604b79af9e4b9901.
+It contains exactly3future ADD files (885/654/217lines), none actually created.
+Text-only structural/hash checks passed; all372current entries remain unchanged.
+No apply/import/compile/test/provider/ledger action. Same authorized Cursor
+reviewer is examining the complete text and accepted plan; source/test/fullsuite/
+launch acceptance are all still pending. Read dropout_host_v3_text_draft_status_20261204.json.
+Do not apply while this training is active; preserve the current source closure.
+
+## Text-only future patch scope accepted; live source remains frozen — 4 December 2026, 13:11 local
+
+Sham schedule has saved epoch2/582updates; same training PID and no restart.
+CF all13history rows,best/final summary and actual finished private run now pass
+complete strict readback, exec13116exit0, receipt
+step45_completion_cf_schedule_remote_final_readback_20261204.json SHA
+cbb4df3da0cb5928070dc587eee27257c3dec4db346a3a0e2e7e50a5a4ced897.
+The one status correction remains settled by read-only evidence; do not repeat.
+
+Same authorized Cursor reviewer accepted only a text-draft scope addendum
+86d0488abbacdf6292f65e567864b778119498901ccac192e50da4943c5c0f5b.
+Main may prepare the one <=512KiB inert UTF8 patch under ignored run_outputs for
+the exact3future host-v3 files. It must NOT be applied, imported, compiled or
+tested while current training runs; no actual source/test namespace change.
+All372current entries/46training sources stay frozen. This enables useful
+offline preparation during the remaining hours; it is not source or paid-launch
+acceptance. Actual receipt dropout_host_v3_text_draft_independent_scope_review_20261204.json.
+Current training/audit completion and all later source/test/archive/live gates
+still precede any application/dispatch. Main read the entire frozen1299-line
+v2host/two-test basis. No cloud/ledger/new-training action occurred.
+
+## CF arm trained; sham schedule running; next host plan accepted — 4 December 2026, 12:58 local
+
+Same completion PID66745 remains active. Actual CF TRAINED.json SHA
+356ba7f1c4e3dcb317a974e19e50778509ffac5579df4fadb830ebfc69fc6125
+binds3492updates,bestepoch3/.52859034335442,final12/.502727537832743.
+Sham schedule has begun (epoch0saved); random remains unstarted. Aggregate
+audit and independent artifact acceptance remain pending. No relaunch.
+
+CF numeric mirror0a4728ec7934 is finished with all13history rows matching local
+JSON. Its summary incorrectly retained the last queued history status RUNNING,
+despite correct final/best metrics and actual finished state. Main executed ONE
+status-only reconciliation (exec64082) AFTER the arm mirror finished, preserving
+all other summary fields and all13history rows. Immediate readback was stale
+and the helper failed closed; no mutation retry. Separate fresh read-only
+reconciliation exec75575 at12:58:24 verified the exact intended summary and
+unchanged history. All before/intent/ack/stale-after/failure/fresh-readback files
+are retained under step45_completion_cf_schedule_status_reconciliation_20261204.
+Do NOT rerun that mutation. The original live mirror stays unchanged and is now
+publishing sham. Future terminal arm status must be checked separately; service
+finished and numeric sync do not imply scientific acceptance.
+
+The same authorized Cursor read-only reviewer accepted the clarified prospective
+Dropout host PLAN ONLY at12:55. Effective plan
+dropout_host_v3_proposed_scope_v2_20261204.json SHA
+1a121862e966c4c6f393eb193c644e43ddf2c315b73a5c4ef257f47a5ccf10f0;
+actual verdict recorded in dropout_host_v3_plan_independent_review_20261204.json.
+Eight initial plan omissions and blocked original plan remain preserved.
+Exactly three future new files; current372entries still frozen. Implementation
+waits until this execution ends and its immutable audit is preserved. Not source
+or paid-launch acceptance; unchanged v2 scientific/image identity remains unused.
+
+Read-only progress observer session8089 watches the existing PID/log/power/disk;
+it does not train, publish, retry, delete or change settings. Original training
+session70542, numeric mirror63288 and caffeinate27643 remain separate.
+
+## CF schedule epoch12 saved; remote numeric readback passed — 4 December 2026, 12:53 local
+
+The SAME completion PID66745/session70542 remains running, no relaunch. CF
+schedule saved all13 epoch records (0–12),3492 cumulative updates. Epoch12 Dice
+0.502727537832743, trainloss0.11618237048899595; best still epoch3/
+0.52859034335442. Epoch12 checkpoint SHA
+522c760e69152a11338a01794aea0b9c505a72ebdb76eb75b18b255e8a80aa62.
+At the12:53 observation TRAINED was not yet written (arm finalization ongoing),
+sham/random not started, no root/study failure and no aggregate audit. Free
+28.772GiB, AC100% at the preceding live check. No completed-study claim.
+
+Actual read-only W&B query now verified unique epochs0–11 and EVERY mirrored
+numeric/provenance key against the saved local JSON, private destination and
+Step5 group. Receipt step45_completion_progress_remote_readback_20261204T1248.json
+contains the actual observation timestamp (filename is only a label). Exec89665
+ended0. Earlier incomplete-history readbacks remain actual failed observations,
+not training failures; no publication retry. Epoch12 was not yet part of this
+verified remote snapshot. Mirror63288 remains the sole progress publisher.
+
+While training runs, Main prepared PLAN ONLY for a new ordinary-Dropout host,
+run_outputs/dropout_host_v3_proposed_scope_20261204.json SHA
+b78bd62821d96c270609203c5e4a0462298fdbcc6623a2f49365b124bd05b98b.
+Same authorized Cursor read-only reviewer received the plan. It proposes future
+three NEW host/test files, keeping all historical tests and v2 scientific/image
+sources unchanged, with explicit same-process raw full-suite evidence and
+prospectively reviewed test-artifact bounds. No implementation while372current
+entries are frozen for this live run; no paid call or old-gate waiver. Plan
+acceptance, implementation, current tests/review/archive and fresh live gates
+are all still required. The old v2 evidence refusal remains preserved.
+
+## Completion actually running — 4 December 2026, 12:36 dispatch / 12:46 observation
+
+User renewed: finish remaining experiments with W&B sync, then only after full
+completion/checks update Overleaf and push own GitHub. The interrupted assistant
+turn did NOT stop or restart the actual training process. New reviewed identity
+step45_completion_local_v1 was dispatched ONCE, exec70542, PID66745, on verified
+AC99% and36.921GiB initial free. Permanent new lock/ATTEMPT now exist. NEVER
+invoke this entry again, remove lock or automatically retry. Dispatch receipt
+run_outputs/step45_completion_actual_dispatch_20261204.json SHA
+09a8ca5fc129fe996ed64dba18aec17a92fbdfbcc263c239995451380aa22d63;
+actual ATTEMPT4053cddb677a0e137563714cbf8cc76c227487ded3d83a69930232365c55c5a8.
+Prelaunch6081771dde1d40e0ce1a4606191577174820326f6193225b3c1f83b2b923654a
+verified46sources/372inventory/current final review before dispatch. A separate
+caffeinate -i -w66745 process PID67063/session27643 prevents idle sleep only.
+No permanent power/settings changes, no cloud spend, no Main deletion.
+
+Actual donor materialization/provenance completed. At12:46 CF schedule saved
+epoch11/3201totalupdates: Dice0.4962933012020057, trainloss0.11888851681116111,
+best remains epoch3/.52859034335442. Epoch12 and fresh sham/random schedules
+remain; no global completion or independent artifact acceptance. Actual AC100%,
+about30.04GiB free. Donor original failure/lock/evidence remain frozen. The
+historical cleanup proposal was NOT executed and is no longer needed to start;
+do not infer deletion permission from renewed training authority.
+
+Numeric W&B mirror session63288 is running separately, actual own PRIVATE
+project verified before first publication, cf completion ID0a4728ec7934. It queued
+epochs0–11;0–10 explicitly inherited,11new. Future shamdc2cd711b707 and
+random2031deb1f619 remain new separate IDs; old failed run remains preserved.
+Four existing views were updated once/read back exactly (exec85228exit0):
+run_outputs/wandb_step45_completion_views_20261204/VERIFIED.json. Existing
+panels/history/media retained; Step5/campaign/personal filters include completion
+IDs and truthful running/pending-audit banner. First read-only progress-history
+check did not yet establish the complete0–11 remote history; no publication
+retry and no claim of verified full sync until actual readback passes.
+
+Keep all372bound source/test files frozen while this process runs. Work only on
+separate presentation/status/preparation artifacts. Await all9arms, MAIN_AUDIT,
+actual hostexit0 and host_cleanup_succeeded, then independent artifact review
+before full-study acceptance. No Overleaf update or Git push before the user's
+requested experiment/audit completion. Ordinary Dropout and other six-step gaps
+remain listed in the current completion plan; this launch does not finish them.
+
+## AC restored; exact cleanup proposal awaiting approval — 4 December 2026, 12:25 local
+
+User again requested continuing all Kuba experiments. Actual AC Power95%charging,
+free21.285GiB. Current exact final manifest/source/archive/fullrepo/parity bindings
+were freshly verified with unchanged require_review, all372entries unchanged;
+exec12274exit0. No test rerun, training, new output or new permanent lock.
+The30GiB operational requirement remains; original failed identity stays frozen.
+
+Main inspected four completed pytest tmp trees, no special files or active
+pytest/training process, and prepared an exact deletion proposal ONLY:
+run_outputs/step45_test_tmp_cleanup_proposal_20261204.json SHA
+a712382921e37934ae8f6ee681600dc1c50d797ee2e68a4bdde1ee67c7a83541.
+Candidate directories under run_outputs are
+step45_fullrepo_local_v1_20261203/tmp (3.1587GiB),
+step45_fullrepo_local_v2_20261203/tmp (3.1590GiB),
+step45_completion_fullrepo_20261204/tmp (3.6869GiB),
+step45_completion_local_dev1_20261204/tmp (0.5287GiB).
+Total allocated estimate10.5333GiB; actual reclaimed bytes must be measured.
+Roots/ancestors have pinned inode/device; symlinks inside tmp must never be
+followed. Twenty-one real outer report/evidence/archive/failure/lock files are
+hash-pinned for preservation. All actual MRI/cache/training/checkpoints remain
+outside this exact scope. User was asked whether Main may delete ONLY these
+four directories, because prior “我会清理” did not authorize Main deletion.
+NO answer yet at this entry; NO deletion is allowed until actual approval.
+After approval, preserve proof bytes, perform only exact cleanup, recheck actual
+30GiB/AC/idle/source/unused identity, then dispatch reviewed completion once.
+Do not infer approval from elapsed time or this prepared proposal.
+
+## Six-step request reconciled; power and space pending — 4 December 2026, 11:19 local
+
+User supplied Kuba's six-step summary and requested all experiments completed.
+Main read current state, original six-step evidence, actual arm JSON records,
+the ordinary Dropout evidence refusal and accepted four-fraction publication.
+Saved current inventory run_outputs/kuba_six_step_gap_inventory_20261204.json
+SHA46f1c60739295a00b2c00701eb8123dc8c055b3b62301d6fb47e7f942fe1f6d0.
+All372 frozen inventory entries remain unchanged. An initial inventory-helper
+KeyError assumed epoch at top level; corrected only the unbound read-only
+helper to actual history.epoch, then generated/read back the new inventory.
+No experimental source/guard changed, no tests/training/deletion/cloud call.
+
+Actual current readiness has regressed: Battery Power100%, free about17.35GiB
+(16.32GiB on first11:17check). Require AC and30GiB operational buffer before the
+reviewed new completion; new output/lock remain absent. No restart occurred.
+The user handles cleaning; Main must not delete or lower thresholds.
+
+Honest six-step map: Step1 scoped2D/three-slice2.5D results complete and individually
+audited, not multi-fold replication. Step2 random/importance/RSC comparisons
+complete but ordinary Dropout full comparison is still missing (oldv1 failed,
+v2 historical evidence refusal and frozen sources preserved). Step3 edit/sham/
+energy/texture diagnostics complete; anatomical/healthy-tissue validity remains
+unverified. Step4 all five continuous arms trained12epochs, pending aggregate
+artifact audit; exploratory heuristic does not clear Step3 validity. Step5 RSC
+schedule complete, CF through10, sham/random not started; reviewed completion
+must compute remaining7566updates. Step6 four random-init10/25/50/100percent
+baseline arms complete/audited; method-specific label-efficiency benefit remains
+untested. Do not equate MeanTeacher with Step5 or declare all six fulfilled.
+
+Next execution remains the accepted Step4/5 completion after readiness, then
+missing ordinary Dropout through a separately reviewed repaired/new scope.
+Later intervention label-budget design must avoid all204-patient pretrainedW0
+and restrict ranking/labels to each labeled subset; preserve completed baseline
+and review comparability before claiming reuse. Counterfactual healthy-tissue
+validity needs appropriate evidence/expert review, not a manufactured passed
+gate. No new Python training modules may silently invalidate current372file
+fullrepo acceptance while waiting. W&B/GitHub/final Overleaf deliveries remain
+after actual training/audit; important historical data stay preserved.
+
+## Final completion evidence accepted; waiting for space — 4 December 2026, 10:16 local
+
+The authorized Cursor Independent review of launch returned actual
+ACCEPT_LOCAL_COMPLETION_SOURCE_RESOURCE_EVIDENCE at10:14. It independently
+verified the complete46source/archive bindings,372before/after/current entries,
+368prior unchanged,3846unique fullrepo outcomes/JUnit one-to-one correspondence,
+CPU+MPS parity, donor pins and exact frozen RESOURCE. No new tests or source
+imports were executed by the reviewer. Receipt
+step45_completion_final_independent_acceptance_20261204.json SHA
+f09693c68b2c91f4dd3151fa766cbf5065c383d4013786522b7efc733a5dfdba.
+Main persisted the actual verdict and ran the unchanged require_review against
+the exact final manifest49b3322174df78af425f74c72cad2774da951fee4a481de6a9182af2a39a7c48.
+Preflight passed, exec69587exit0; receipt
+step45_completion_final_manifest_preflight_20261204.json SHA
+6a571f20287b2f40f27017bf55802edb8bed9f620e674f4b8ed23f6149a60df6.
+All46source bindings/current372 inventory remain frozen. Do not rerun passing
+tests or regenerate archives. Redundant queued reviewer guidance was stopped
+and its recovered draft cleared; reviewer is Completed, no active lease.
+
+This acceptance is conditional on fresh operational readiness, NOT dispatch or
+future artifact acceptance. Actual10:16free18.656GiB, AC100%; required operational
+target30GiB is not met. New output/lock/attempt remain absent. Original failure
+SHAe3f17f451678d78629b7f07f2c64fcab9e4ee44f46b1657c01c96e91d728268a
+and original permanent lock are retained. Main deleted nothing. User handles
+cleanup; do not lower the buffer or restart the old identity. When30GiB actual
+free and AC/current source/idle/absent identity checks pass, dispatch only the
+new step45_completion_local_v1 once. Compute cf11–12 and fresh sham/random0–12;
+six completed arms and cf0–10 remain inherited, never relabeled as new training.
+Actual exit0 + host_cleanup_succeeded + failure-free owned tree and independent
+artifact audit remain required before full-study acceptance.
+
+Three-run numeric W&B mirror and four-view update are prepared OFFLINE ONLY in
+step45_completion_wandb_preparation_20261204.json. Preserve all old runs/metrics;
+label inherited epochs and publish no invented progress. No new cloud call,
+budget mutation, Git push, Overleaf write or real training occurred in this
+final-review step. Final results/audit, own GitHub and final Overleaf remain queued.
+
+## Additional operational space buffer — 4 December 2026, 10:07 local
+
+Before the new one-shot dispatch, Main will require30GiB actual free space,
+without changing any frozen source/RESOURCE or weakening the15GiB worker initial
+guard and5.5GiB stop. Actual earlier swap reached28.32GiB; current swap about
+6.5GiB, additional outputs about2.3GiB and5.5GiB reserve imply about29.6GiB
+headroom if that observed peak recurs. This is a conservative readiness buffer,
+not a guaranteed bound or new scientific requirement. Current18.71GiB is enough
+for completed preparation but below this dispatch target. User was told30GiB
+and is cleaning; Main deletes nothing. Read
+step45_completion_space_addendum_20261204.json, delivered to the same final
+reviewer. No real new training/lock/output yet. Fullrepo3846 remains passed.
+
+## Completion full repository passed — 4 December 2026, 10:05 local
+
+The single full-repository exec82075 ended0:3846unique passes,0fail/error/skip,
+16existing warnings,522.27seconds. Actual XML timestamp09:55:50.982417-08:00.
+step45_completion_fullrepo_20261204/tests.xml SHA
+1c38abcf28fe4ebec3577dfd78c9699e23ec975a321b8047a0c26289ed09a29d;
+evidence.json SHA20ce704bf0fcd6dbfda3f108479f1b339b0e0a180fb816c7bd9e8770f84f31f0.
+All372before/after/current hashes agree;368prior unchanged. Minimum observed
+free space18.8585GiB; no deletion. Actual final-review request
+step45_completion_final_review_request_20261204.json SHA
+a9af5ea3bd8ffec28defb0f7991e352e421fd72f88e24d82109d7057fa22695e
+was delivered to the same authorized Cursor read-only reviewer. Final complete
+source/resource/evidence acceptance remains pending; no real training/new lock
+or completion output. Do not rerun this passing suite or recreate archive.
+
+## New completion source accepted — 4 December 2026, 09:57 local
+
+The same authorized Cursor reviewer independently accepted complete four new
+sources/tests plus bound scope SOURCE_LOCAL ONLY, including actual CPU/MPS parity
+text/source pins. Receipt step45_completion_source_independent_acceptance_20261204.json
+SHAaf7b3120ed0c943e82c0b961911b32d4f082a458cfa36539e6d13f12510e7c3f.
+No remaining source blocker; no launch/evidence acceptance yet. All372 current
+source/test inventory files are frozen during tests/review (368prior unchanged).
+Exact46member immutable source archive step45_completion_sources_20261204.tar.gz
+SHA6434d9331d100aca671615b2683a3ee1ba27824995b020f4733072ac59c290b9,
+158512bytes, actual byte/member readback verified once. CPU/MPS parity COMPLETE
+SHA14e2b9d296cf3e8f3c9a15ba0b1776fa971ce3dffe0db6992f60481ca0134e61.
+
+One new unfiltered full-repository run is active in exec82075, output
+step45_completion_fullrepo_20261204.stdout.log and distinct evidence directory.
+Main uses the unchanged explicit FullSuiteEvidence plugin, same two disclosed
+historical inert Git fixtures, no test selection or safety waiver. Do not launch
+or rerun tests while its outcome is unknown. Current free space recovered to
+about23.25GiB; no Main deletion. New numeric-only W&B completion mirror prepared
+but NOT executed: mirror_step45_completion_20261204.py, three new fixed IDs,
+cf0–10 explicitly inherited, old failed run retained. Main checked11saved donor
+JSON rows offline; no network/pixels/checkpoint decoding in that check.
+
+## Completion preparation and corrected presentation — 4 December 2026, 09:50–09:54 local
+
+No real training has restarted. The failed original execution remains frozen.
+Cursor accepted the clarified completion PLAN at09:40; Main implemented exactly
+four new source/test files, and complete source review is currently active in
+the same authorized read-only Cursor session. Source acceptance is not yet given.
+Read step45_completion_plan_independent_acceptance_20261204.json and
+step45_completion_source_review_request_20261204.json. All368 prior bound files
+remain unchanged; new execution identity is step45_completion_local_v1, retaining
+scientific identity step45_full_v1 in the exact aggregate. Actual APFS clones
+use independent inodes; old failures/lock remain outside the new audited study.
+
+Main focused tests:58passed,0fail/error/skip, XML
+step45_completion_local_dev1_20261204/tests.xml SHA
+93547ebd2964f4279cec82f0db1ad542ec9919c10860bc881a0d5d3091f62468.
+Earlier missing-basetemp-parent setup errors and Python seed-consumer test fixture
+omission are retained; no production guard was waived. These58 are NOT fullrepo.
+Separate actual CPU+MPS synthetic continuation parity completed at09:50:
+step45_completion_cpu_mps_parity_20261204/COMPLETE.json. Per device117 checkpoint
+payloads, optimizer/RNG/input/mask streams match uninterrupted training; new52
+versus uninterrupted216updates,18selected reinferences/error0,216mask rows.
+No MRI training or new real execution lock/output has occurred. Full repository,
+immutable source archive and independent final source/resource/evidence acceptance
+still precede launch. Candidate remaining7566updates/26armepochs,24hour hard limit,
+zero cloud dollars;15GiB required both before and after materialization,5.5GiB
+runtime stop preserves5GiB. Current free space about14.65GiB and AC100%; do not
+lower the guard or delete files while the user cleans storage.
+
+Own PRIVATE W&B correction is saved and independently read back via actual
+GraphQL:seven existing run summaries now show STOPPED_DISK_RESERVE_PARTIAL,
+six trained/pending full audit and cf_schedule stopped at10. Four existing
+Step4/Step5/campaign/personal views now show the accurate failure/status banner.
+All runs, history, plots and media remain; initial stale SDK readbacks were
+reconciled read-only without mutation retry. Read
+step45_wandb_disk_stop_status_20261204/VERIFIED.json and
+wandb_step45_stopped_views_20261204/VERIFIED.json. No Git push, Overleaf write,
+cloud call or budget change during this preparation.
+
+## Disk-stop recovery investigation — 4 December 2026, 09:36–09:40 local
+
+This entry supersedes all RUNNING statements below. The actual one-shot
+step45_full_local_v1 stopped at 07:54:23 PST (FAILED.json mtime 15:54:23 UTC),
+with RuntimeError: Local disk reserve reached; stopping before5GiB. PID25912
+is gone. Root failure SHA e3f17f451678d78629b7f07f2c64fcab9e4ee44f46b1657c01c96e91d728268a;
+study failure c5de198f5125225224d24e1290d577d00bcc993afef597e20cc0285f552c5002.
+The numeric W&B mirror also stopped, preserving its own failure receipt; no
+automatic restart occurred. Six arms completed12epochs/3492updates each.
+cf_schedule has durable epochs0–10 and streams1–10,2910updates; last two arms
+are absent. No full-study completion or independent artifact acceptance.
+
+User said “继续继续，我会清理”: user will clean; Main has NO deletion permission
+and has deleted nothing. Current free space recovered to25.59GiB, AC99%, swap
+used6.31GB; no attribution of that change is inferred. Main has corrected the
+initial stale running-status message. Preserve old lock, failures and every
+original source/output. Never invoke the old entry again or rewrite its status.
+
+Read-only actual CPU checkpoint inspection passed the unchanged check_checkpoint
+for cf_schedule epoch10: rawSHA ac962390817a27a7288d4e3b2e6a06c43710f140413e097ac17bece8a0dd19f7,
+stateSHA828a0bd244d021de826e153f39994fd06ce24ed5f8708f9dde4024675311033b,
+50AdamW parameter states each at2910updates; stored torch/numpy/MPS RNG,
+MPS state44bytes; bestepoch3. Exact sealed ranking remains
+468b2031ffebc76c61930e176172f222c0cc3f723eeb31e4b86a7dba0352130e.
+No validation pixels, optimizer step, model inference or cloud access in this
+inspection. Python random state was not saved; any continuation must explicitly
+establish whether its fixed loop consumes it and prove interrupted/uninterrupted
+CPU/MPS parity, not invent a missing state.
+
+Preparing a separately reviewed new completion identity that preserves the six
+completed arms and cf_schedule0–10 as donor evidence, then computes only missing
+epochs/arms. This is a PLAN, not accepted implementation or training restart.
+All368 accepted sources/tests remain frozen. New source/resource/parity review
+must precede actual execution; no resumption of old identity or weakened guard.
+Main saved current donor preservation inventory SHA
+56dd9e566e114f99167260f81d44ddc279fd743e6bd4e10df03699ca871f46ea:
+10630files,368frozenhashesunchanged,all11cfcheckpointstates/optimizerscheckedCPU.
+Free space at inventory end15.17GiB, fluctuating; no files deleted by Main.
+Cursor PLAN review09:38 requested six explicit clarifications: exact aggregate
+inventory excludes old failure/attempt/lock but binds them outside study; frozen
+scientific identity stays step45_full_v1; donor clean streams1–12 bound;
+best_dice/history continuity; explicit MPS restore and Python seed-only consumer
+proof; fixed actual donor hashes. Scope now incorporates these, pending rereview.
+No implementation or launch yet.
+
+## Current live training and delivery order — 4 December 2026
+
+**07:39–07:43local actual status update:** six of nine arms have TRAINED records
+and completed12epochs/3492updates each: clean, rsc_continuous, cf_continuous,
+sham_continuous, random_continuous, rsc_schedule. Seventh cf_schedule has7/12
+epochs/2037updates; sham_schedule and random_schedule not started. PID25912
+remains running on AC, no failure or global completion marker. W&B actual own
+PRIVATE project read confirms all six finished-arm runs and seventh live run;
+readback at the query had epoch6, while local/mirror already had epoch7.
+These are pending the full-study artifact audit and independent review.
+Final Dice so far: clean.4999619934; RSCcontinuous.4998349691;
+CFcontinuous.4988268764; shamcontinuous.4981101955;
+randomcontinuous.4992187988; RSCschedule.5013876789. No benefit established.
+
+Disk headroom is now a concrete issue:7.09GiB then6.06GiBfree; macOS swap used
+28.32GB. Each completed arm occupies about.79GiB; remaining outputs need about
+2.2GiB, before other system growth. The immutable runtime guard stops at5.5GiB,
+preserving5GiB. Main requested explicit permission to delete ONLY the completed
+fullrepo synthetic-test temporary directory
+run_outputs/step45_fullrepo_local_v2_20261203/tmp (3.16GiB), preserving source,
+XML/nodeids/logs/evidence/source archive and ALL real training data/checkpoints.
+Permission is pending; NO deletion or source/guard change has occurred.
+
+Latest user asks to finish and follow Kuba's original order. Existing completion
+map orders1baselines,2hardship,3counterfactuals,4guided hardship,5adaptive schedule,
+6data efficiency. Use this order for the final crosswalk, keeping extensions and
+historical diagnostics subordinate; Step5 is not MeanTeacher. The actual original
+author text was not newly located in this check (the ancestor commit has no README);
+do not invent attribution or claim this stored crosswalk is a newly retrieved source.
+
+Latest user direction: finish training and audit first, then push code to OWN
+`elvayuhao/cs230-fibroid-elva`, and only afterward finalize the Overleaf results.
+Cursor is optional. This explicitly authorizes a later own-repository push;
+no push has been made for this new training work. Do not include MRI, caches,
+checkpoints or credentials. Pause further Overleaf writes until the study is
+complete and interpreted; the earlier nine-page online report is a dated snapshot.
+
+The reviewed one-shot `step45_full_local_v1` is actually RUNNING, PID25912,
+exec session6722, local MPS, started3December23:47local. Latest readback:
+clean arm epochs0,1,2 saved; epoch2 has582updates, trainloss0.1256342649050185,
+validation patientDice0.5033037450245519; best-so-far epoch1Dice0.5203430770697621.
+These are unaudited progress, not final efficacy. No failure/terminal record.
+AC Power charging64%,26.17GiBfree at the check. Preserve all368 frozen files,
+the permanent lock and attempt identity; NEVER restart/resume/retry this run.
+The48hour deadline,5GiB reserve and zero-cloud-cost execution remain in force.
+Later00:04local observation: clean epoch4/12 completed,1164updates,
+trainloss0.11326770807049938, valpatientDice0.5147083335507878;
+best-so-far epoch3Dice0.52859034335442. PID still live, no failure record,
+27.08GiBfree and ACcharging64%. Mirror has queued through epoch4.
+
+A separate numeric-only W&B mirror is running in session17541, reading saved
+epoch JSON without changing training. Clean run0277925594e9 has queued epochs0–2;
+browser previously confirmed actual epoch0/1 curves. Other arm IDs are fixed in
+step45_wandb_progress_20261204/INTENT.json and appear only after actual records.
+No mirror result implies full independent artifact acceptance.
+
+All55 historical W&B runs remain. Six named Step1–6 views were created once and
+read back; each retains common applicable curves, dynamic metric/config table,
+existing visual/table index and original expandable groups. No plot aggregation.
+Read wandb_steps_delivery_20261204.json and wandb_steps_index_and_tables_20261204.json.
+Step4 view nw=t8rojw1nefp and Step5 nw=7ptpi52uxtj contain the live-study filters;
+campaign nw=u3aak2qxua2 has all six navigation links and was copied to personal
+workspace. Activation contrasts/segmentation errors are not attention maps.
+The accepted TRAIN-only Step4 pilot is being published separately, once, from
+its frozen JSON and12existing panels; publication attempt session96458, stable
+W&B iddc8c3cd39762. Main visually inspected all12panels; no burned-in names
+observed, PNG metadata only Software/dpi, own PRIVATE destination checked by
+publisher. Publication session96458 exited0 and separate actual readback now
+VERIFIED: all3numeric epoch rows exactly equal accepted JSON, all12remote image
+sizes/MD5 match original PNGs, all10/120/3actual downloaded table rows equal
+the accepted summaries/per-slice/paired data. Immediate empty history/summary
+and summary-image schema assumptions were corrected through read-only checks;
+no publication retry. Read step4_pilot_wandb_publication_20261204/REMOTE_READBACK.json.
+The existing Step4 view now includes separate pilot curves, best/final table
+and12-image gallery. Browser displayed the actual TRAIN-only comparison image,
+index0–11, and exact five-arm best/final values; saved layout restored after
+inspection. Project now57runs:55historical+liveclean+acceptedpilot. All original
+runs remain. No new training/inference/checkpoint upload or visibility change.
+
+Read-only Git handoff preflight confirms the only origin is own elvayuhao URL,
+branch remains elva/cs230-uterine-fibroid, HEAD17a4a43643ed4bc3f106cdba287f633faac689dd.
+Eleven new core source/test/protocol files are inventoried with hashes in
+step45_github_handoff_preflight_20261204.json. No Git mutation/push occurred;
+final curated publication-code/report inventory still follows training/audit.
+
+Older entries below are chronological history, including obsolete not-started
+power checks and pending reviews. This live state supersedes those statements.
+
+## Full Step 4 + Step 5 requested — 3 December 2026
+
+Latest delivery: W&B campaign learning curves and personal workspace now group
+runs by experiment with expandable rows. All55 existing runs remain; chart
+aggregation is explicitly disabled so distinct methods keep their own curves.
+The separate all-runs view is nw=4hxekif5hxv; campaign view nw=u3aak2qxua2.
+Actual private Overleaf project was updated with ONLY main.tex/audited_update.tex
+after a fresh six-file online backup. Downloaded source readback matches all six
+candidate files exactly; four other files and MRI image bytes are unchanged.
+Online compile has0errors/0warnings/3underfull typesetting info messages. Main
+visually inspected all9actual online PDF pages (5main), verified resolved
+citations/tables and updated campaign link. Required author-written/reviewed
+sections remain clearly marked; not submission-ready. Read
+run_outputs/overleaf_step45_update_20261203/ONLINE_DELIVERY.json.
+User confirmed power twice; first confirmation still showed Battery in both
+pmset/IORegistry, so no launch then. Second confirmation was verified as AC Power,
+ExternalConnected=Yes. One-shot reviewed local execution was dispatched once in
+exec session6722; see step45_full_local_v1.stdout.log and actual attempt records.
+No retry, cloud call, budget write, Git push or public visibility change.
+
+Latest: authorized Cursor final review at23:36local ACCEPT_LOCAL_SOURCE_RESOURCE_EVIDENCE,
+binding all41sources, corrected3788fullrepo, MPS parity and exact source archive.
+Main saved step45_final_independent_acceptance_20261203.json and fixed final
+review manifest; actual require_review preflight PASSED,368inventory stable,
+34.17GiBfree, MPS available, no prior output/lock. Training is NOT started:
+fresh power check changed from AC to Battery65%. User asked to plug in and keep
+lid open; continue presentation work while awaiting actual stable power.
+No training attempt/lock, cloud call or budget mutation has occurred.
+W&B essential view now saved with train/loss,train/dice,val/loss and copied into
+personal workspace. Three additional saved views restore whole-campaign learning
+curves, historical baselines and paired anatomy/context. User requested expandable
+run groups; group-by-Group added, with per-run chart grouping being verified so
+different methods are not averaged together. All55runs remain; no data/media deletion.
+
+The same authorized Cursor reviewer accepted all six complete sources LOCAL ONLY,
+then accepted the narrow historical Git fixture PLAN and implementation. Main's
+144 focused cases passed, including both unchanged historical tests;342 prior
+frozen files are unchanged. The fixture discloses inert historical Git CLI inputs
+for exactly two tests; it is NOT current live ownership evidence and the original
+guards remain unchanged. Read step45_historical_fixture_source_acceptance_20261203.json.
+The corrected full-repository run exec18950 completed exit0:3788unique passes,
+zero failures/errors/skips,16existing warnings,464.85seconds. Evidence is in
+step45_fullrepo_local_v2_20261203; actual JUnit SHA
+8b2c84715d61bcbc13530155d20dc038ad4f98393fe006238d00e1039df1b120.
+All368 current source/test inventory hashes agree before/after/current, including
+all342 prior frozen files. Main verified the actual full-repository evidence;
+do not repeat the passing suite. Final independent evidence/resource review is
+requested in step45_final_evidence_review_request_20261203.json.
+Actual41-member source archive c74f974fb8fa1bf1f5b22fc965789d0173e57f5830e792a40963311003b92f2e
+has exact byte/member readback. Final fullrepo/resource acceptance and real training
+remain pending. No real MRI training, cloud call or budget mutation occurred.
+
+The user also asked to update all progress in Overleaf while experiments continue.
+Current online six-file source has been backed up twice and is unchanged between
+backups. Candidate changes only main.tex/audited_update.tex, adding completed
+Step4 pilot and full Step4/5 design while preserving authorship and human sections.
+Local compilation/visual review passed nine pages/five main, zero warnings.
+Text-only independent review is active; online files are not yet updated for this
+new Step4/5 content. See run_outputs/overleaf_step45_update_20261203/LOCAL_QA.json.
+
+Newest user steering: continue all experiments first and restore important W&B
+train-loss/validation-Dice metrics. Previous essential-view cleanup retained all55
+runs; current work adds relevant metric displays without deleting runs or media.
+Kuba access completed after user explicitly confirmed both editable invitations.
+GitHub thecodingkuba collaborator invitation is SENT/PENDING acceptance. W&B
+mutiti@stanford.edu (@mutiti) and codingkuba@gmail.com (@codingkuba) are both
+displayed as Admin/Full team members after successful adds; team now has3members.
+The user approved the actual Admin-only UI constraint before submission. No
+public visibility change. See kuba_access_delivery_20261203.json. No new local
+code push or local-only result upload is implied by access setup.
+The user further clarified W&B must cover all important experiment families,
+not only the three matched runs. Build a campaign overview and restore learning
+curves while keeping unmatched studies separate. No experiment records deleted.
+
+The first actual unfiltered full-repository run completed3772passed/2failed,
+zero errors/skips,16existing warnings; exact raw JUnit is5,295,677bytes and
+SHA5f3d641460fbf7e3a26665b85db423a884b084591f9cdf5f3aaa546f5d64def7.
+No accepted evidence manifest was emitted. Both failures are frozen historical
+v1 tests consulting actual Git origin: their unchanged guard expects Lorain777,
+whereas the user's authorized repository transfer correctly made origin elvayuhao.
+Read step45_fullrepo_v1_failure_review_20261203.json. No scientific test failed.
+The proposed step45_historical_git_fixture_scope_20261203.json would use only
+the NEW test plugin/verifier to provide explicitly disclosed inert historical
+Git CLI inputs for exactly those two already-inert tests, restoring afterward;
+no old source/test or real Git change. This PLAN is submitted to the same
+authorized Cursor reviewer and is not implemented or accepted. Complete six-file
+source review remains active; bytes stay unchanged while reviewed. A reviewer
+command including raw W0 hashing was skipped because binary checkpoint access
+is outside its read-only text review scope. No real MRI training or paid call.
+
+Local execution PLAN now independently accepted after3text corrections. Main
+implemented the four scoped local/auditor files and narrow3science repairs.
+Four genuine pre-repair regressions reproduced missing stdout/MPS-RNG and
+BaseExceptionGroup failures; corrected science57passes. New local/audit44then47
+focused passes include a real synthetic seal->NPZ->all9arms->18checkpoint audit
+bridge. Post-repair MPS all9x12synthetic loop/audit passed216updates,probability
+error0 in44.39s,Main-only. All342prior frozen bytes unchanged. Read
+step45_local_development_20261203.json. No real MRI training has started.
+New fullrepo evidence design (same-process exactrawnodeIDs, no oldfixture edit,
+32MiBboundedJUnit) is in PLAN re-review; source/finalresource/execution still
+unaccepted. No paid call, ledger mutation or automation resume.
+
+Progress: same authorized Cursor accepted the corrected full-study PLAN, then
+independently read the complete new science/test pair and accepted source-local
+only after checking53unique CPU tests and342unchanged prior hashes. Read
+step45_science_independent_acceptance_20261203.json. No real MRI training yet.
+All nine arms/twelve epochs were exercised twice on synthetic CPU cases and
+once on MPS (216updates,54.29s,strict deterministic parity); these are tests,
+not experiment results. Main found existing local caches for all204TRAIN and
+36validation patients:240files match archived IDs/sizes,497882486bytes total.
+Only metadata checked; validation binary files remain unopened in this study.
+Read STEP45_LOCAL_EXECUTION_SCOPE.md: fixed local execution/audit is in PLAN
+review as a zero-cloud-cost alternative, preserving all full-study endpoints.
+Full-shape synthetic resource test completed once on CPU and MPS (6updates
+each), no MRI. MPS warm update maxima .7603s clean /3.5968s protected imply
+23.15hours training alone; plus1hour setup/export/audit allowance ~24.15hours.
+Candidate local hard deadline48hours, not a guaranteed completion time. Current
+AC power,18GiBphysicalRAM,~38GiBfree. Actual hashes/pixel/W0/local execution
+source/resource acceptance are still required. Accepted science v1 three-member
+archive preserved before proposed narrow MPS-RNG/stdout-label/error-group changes.
+No cloud call, reservation, ledger mutation, old-job rerun or automation resume.
+
+User explicitly requested completing full Step4 and Step5 before per-step
+refinement. Original Step5 is normal–hardship–normal scheduling, not MeanTeacher.
+Main prepared STEP45_FULL_PROTOCOL.md: nine matched arms,204TRAIN/36validation,
+12x291 updates each, Step4 continuous protection and Step5 3/6/3 schedules,
+ordinary/sham/random controls, finalepoch12 primary and best secondary. This is
+an exploratory heuristic comparison; no clearance of the original healthy-tissue
+gate, no promise of benefit or statistical significance. The completed local
+12-slice pilot remains separate and immutable. Same authorized Cursor read-only
+reviewer is reviewing this NEW PLAN. Initial source scope is only new
+step45_science.py and its own tests; no source implementation yet at this entry.
+Historical epoch timings were read as resource context, not new throughput.
+Candidate12h+300s bound/reserve24.666667 needs actual source/resource review;
+latest accepted budget still58.366667 operating remaining, not freshly queried.
+No new model/MRI/provider/ledger call, paid reservation or job. Existing failed
+and completed identities remain frozen, broad automation remains paused.
+
+## Step 4 explicitly resumed — 3 December 2026
+
+Follow-up to the user's question about improvement: Main read only saved JSON
+records and source, with no new model/MRI/cloud calls. New
+step4_mask_overlap_diagnosis_20261203.json binds the exact inputs. CF and ordinary
+RSC recorded masks differ at4/12gated updates, replacing5of156channel-drop slots
+in total. Only the first update shares identical model weights; later cross-arm
+differences also reflect diverged states, so this is not a causal attribution.
+Pooled selected-channel patient-bootstrap selection frequencies range8.6–63.75%;
+none reaches80%. These are exploratory stability frequencies, not significance
+probabilities. All five losses still decrease at epoch2;12updates do not establish
+convergence or efficacy. Suggested next study: same-checkpoint TRAIN-only channel
+ablation against sham/random plus baseline learnability checks, before any full
+validation comparison. This is a proposal, not a new accepted protocol or launch.
+Main-only record diagnosis; existing source/artifact acceptance is unchanged.
+
+User: “把step4 做了，不管怎么样 做了它”. Main is advancing a new isolated
+exploratory Step4 mechanism pilot; read STEP4_EXPLORATORY_PROTOCOL.md. Existing
+failed/completed identities and frozen source/test bytes remain unchanged.
+The saved edits are synthetic, not verified healthy tissue; original negative
+Stage3B results are retained. The authorized Cursor reviewer accepted the bounded
+local five-arm mechanism plan with explicit limitations and input identities.
+Main implemented only the new step4_exploratory.py and its own test module.
+Actual12TRAIN input/W0 provenance preflight passed without optimization.
+First26synthetic tests passed; reviewer found a result-label override gap, which
+Main reproduced as5genuine failures and repaired without changing algorithms.
+Final31focused tests pass; see step4_source_corrected_20261203.json. All339old
+source/test hashes unchanged. Same reviewer independently accepted the corrected
+complete source for this bounded local pilot; see step4_independent_source_acceptance_20261203.json.
+Main launched the actual local CPU pilot ONCE, exec session9491, with fixed new
+output step4_exploratory_local_v1. Five arms x12updates, no val/test/cloud/W&B.
+Exec9491 exited0: actual five arms x12updates completed,60optimizer updates total,
+about146.3seconds summed arm execution. All best-training-loss selections and final
+checkpoints are epoch2. Main separately loaded all10saved checkpoints and performed
+60forwards on5unique states with independent metric code; input/gate/protection,
+BN/optimizer counts and30original artifacts passed. All339oldbytes unchanged.
+Read step4_exploratory_local_v1/MAIN_ARTIFACT_AUDIT.json. The same authorized Cursor
+reviewer accepted the actual JSON/text evidence after independently checking
+schema, arithmetic, byte hashes, common streams and saved protection plans.
+Read step4_independent_artifact_acceptance_20261203.json. Actual checkpoint
+loading/re-inference remains Main-only; reviewer did not open binary medical or
+checkpoint files. Review-script schema/hash-namespace mistakes were corrected
+without changing experiment artifacts. Final acceptance preceded a duplicate
+clarification turn; Main stopped that redundant turn and cleared its draft.
+TRAIN mean-slice best/finalDice: clean.13018336, ordinaryRSC.12946383,
+counterfactual-protected.12949546, sham-protected.13016132, random-protected.12942906.
+CF-minus-RSC +.00003163, changedDice in only1/12slices;9/12CF slicesDice0.
+No demonstrated advantage, no held-out efficacy inference. Original Stage3B six
+negative median conditions remain; synthetic edits are not verified healthy tissue.
+New local results page step4_exploratory_local_v1/RESULTS.html and12private panels
+saved. Main visually inspected003and006only; no browser security workaround.
+This is a completed bounded LOCAL mechanism pilot with independent JSON artifact
+acceptance, NOT completion of full Step4/204TRAIN36validation12epoch efficacy study.
+New source/test/protocol bytes remain frozen; never rerun this pilot identity.
+Final check: all339prior plus3newsource/test/protocol bytes unchanged, all30original
+artifact hashes match; about12.13GiB available. Budget remains the last
+audited200/190/10,131.633333settled/0reserved; no new live-ledger observation.
+The broad campaign automation remains paused; this explicit Step4 task proceeds
+in the current chat. Presentation delivery below remains completed/historical.
+
 ## User freeze and current delivery override — 3 December 2026
+
+**Upstream provenance clarification, 3 December 2026:** fresh GitHub reads show
+Kuba's published `main` and `elva/cs230-uterine-fibroid` branches both still point
+to `5fa7f8f888c9cc51bee53bf05db074dfe2749a4e`, which is an ancestor of this
+checkout's HEAD. All11 original files remain present (some extended); original
+commits and MIT copyright are retained. Own repository remains PRIVATE/fork=false.
+README-only commit `17a4a43` adds prominent upstream/commit links and distinguishes
+Kuba's baseline/DropBlock/skip-hardship from Elva's later extensions. Pushed to
+elvayuhao only and exact remote HEAD verified. No missing newer published upstream
+commit was found, no source imports/changes, no public fork or visibility change,
+and no experiments resumed. Unpublished code is not claimed to be included.
 
 **Owner, focused W&B and report-link delivery — 3 December 2026:** at the user's
 explicit request, the existing private GitHub repository was transferred once
