@@ -1,45 +1,50 @@
-\subsection{Completed native-detail comparison}
-Both matched arms completed 12 epochs and passed the full artifact audit.
-Best and final coincide at epoch 12 (Table~\ref{tab:native}); no checkpoint
-selection distinction is hidden. Native detail increased component recall but
-also substantially increased false-positive fragments. The paired native-minus-
-reduced Dice difference was $+0.012938$, with an exploratory patient-bootstrap
-95\% interval $[-0.022482,+0.049167]$ (13 improved, 19 worsened, 4 tied).
-This is not an established benefit. The comparison changes input detail within
-the native-grid protocol, not native versus historical resized-grid performance.
+\subsection{Full Step 4/5 comparison: provisional results}
+Seven arms have completed $12\times291$ updates from identical $W_0$ with fresh
+optimizers (Table~\ref{tab:step45current}). The sham schedule has saved epoch 10;
+the random schedule has not started at the 4 December, 16:03 PST snapshot. Saved histories,
+selected-epoch reports and patient-summary arithmetic agree, but the full
+checkpoint/reinference/input-replay audit and independent artifact acceptance
+remain pending. These are patient-volume validation scores, not TRAIN-only
+pilot scores or accepted complete-study results.
 
 \begin{table}[t]
 \centering
-\caption{Native-grid validation, best \emph{and} final (epoch 12 for both).
-Small proxy: TRAIN Q25 $\leq102.25$ native voxels; not clinical size.
-FP includes isolated voxels. FG is the patient-mean foreground fraction.}
-\label{tab:native}
-\begin{tabular}{lrr}
+\caption{Provisional Step 4/5 numerical results; full nine-arm audit pending.
+Best includes epoch 0; final is epoch 12. Unfinished schedules have no final
+score. All comparisons use the same 36 validation patients, fold 0 and seed 0.}
+\label{tab:step45current}
+\begin{tabular}{lrrr}
 \toprule
-Measure & Reduced detail & Native detail \\
+Arm & Best Dice & Epoch & Final Dice \\
 \midrule
-Patient Dice & 0.316520 & 0.329458 \\
-Component recall & 82/176 & 92/176 \\
-Small-proxy recall & 4/25 & 4/25 \\
-FP components/patient & 157.4167 & 245.5833 \\
-Predicted FG fraction & 0.007305 & 0.011444 \\
-Reference FG fraction & 0.008997 & 0.008997 \\
+Clean & .528590 & 3 & .499962 \\
+Ordinary RSC, continuous & .520396 & 1 & .499835 \\
+Counterfactual-protected, continuous & .520148 & 3 & .498827 \\
+Sham-protected, continuous & .518303 & 1 & .498110 \\
+Random-protected, continuous & .520660 & 1 & .499219 \\
+Ordinary RSC, scheduled & .528590 & 3 & .501388 \\
+Counterfactual-protected, scheduled & .528590 & 3 & .502728 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Texture diagnostic and unresolved training}
-A separate TRAIN-only diagnostic used same-image annotated uterine-wall texture
-donors with fixed context selection and three equal-area sham edits. Eight of
-the 12 preserved cases met the complete donor criteria; four were excluded
-rather than relaxing the rules. The 96 energy-matched edits were audited with
-112 frozen-model forwards and no optimizer or validation/test pixels.
-At doses $0.25/0.5/1$, median lesion-minus-sham feature contrasts were
-$-3.3473{\times}10^{-6}$, $+8.0104{\times}10^{-6}$ and
-$+8.4030{\times}10^{-5}$; positive-case counts were $4/8$, $5/8$ and $6/8$.
-These are feature-sensitivity responses, not segmentation accuracy.
-Low-dose negativity, exclusions and unverified anatomy/healthy tissue leave
-Step 4 gated. The original two-editor negative result is unchanged.
+The two completed scheduled arms select epoch 3, before suppression begins,
+and match clean predictions at that checkpoint. The primary endpoints are
+counterfactual-minus-ordinary-RSC final Dice within each schedule; complete
+paired uncertainty analyses remain pending. These point estimates do not
+establish benefit. Continuous-versus-scheduled comparisons change suppression
+duration as well as timing (12 versus six active epochs).
+
+\paragraph{Additional diagnostics.}
+The audited native-detail comparison has best and final at epoch 12. Native
+detail increased recall from 82/176 to 92/176, but FP components from 157.42 to
+245.58 per patient; small-proxy recall remained 4/25. Its paired Dice difference
+was $+0.012938$, exploratory 95\% interval $[-0.022482,0.049167]$
+(Table~\ref{tab:native}); native and resized grids are not pooled.
+A separate TRAIN-only texture diagnostic retained eight of 12 cases, with
+96 energy-matched edits and 112 frozen forwards. The low-dose median response
+remained negative and healthy tissue was unverified; feature responses are not
+segmentation accuracy. The original negative validity finding is unchanged.
 
 Ordinary all-ReLU elementwise inverted Dropout ($p=0.1$ versus $p=0$) has
 \textbf{no full-training efficacy result}: v1 failed before training and v2 is

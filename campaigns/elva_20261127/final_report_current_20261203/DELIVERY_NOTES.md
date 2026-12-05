@@ -1,4 +1,45 @@
-# Current audited-results report — 3 December 2026 UTC
+# Current ONLINE report — verified delivery, 4 December 2026, 16:08 PST
+
+The specified project https://www.overleaf.com/project/6b0e33fd75dd82c20f5ac7a7
+now contains this main.tex and audited_update.tex, uploaded after a fresh source
+backup and reconciliation. Six saved source members were downloaded and matched
+byte-for-byte to local sources; four other source/figure/style files stayed exact.
+Online compile:0errors/0warnings,2typesetting-info entries. The actual online PDF
+has10pages including5main-text pages; all10visually inspected. Source and PDF
+receipts are in ../run_outputs/overleaf_latest_20261204T1603/ONLINE_DELIVERY.json.
+The downloaded verified PDF is ../run_outputs/overleaf_latest_20261204T1603/online_compiled.pdf.
+The existing local main.pdf is a historical15:26build; use the verified ONLINE
+PDF above for this delivery. No redundant local PDF rebuild was performed.
+
+Status cutoff16:03PST: seven completed-training rows remain provisional;
+sham10/12/randomnotstarted,full-study audit pending. The proposed abstract,
+interpretation/conclusion and contributions still require the authors' review.
+No assignment submission, sharing change, new MRI upload or Git push occurred.
+This section supersedes historical 'online unchanged/blocked' statements below.
+
+# Historical author-review update, 4 December 2026, 15:26 PST
+
+This paragraph supersedes the historical delivery status below. The existing
+local report now includes seven provisional full-duration Step4/5 rows and a
+proposed abstract, conclusion and contribution statement requested by Elva.
+Author revision/confirmation is pending; this is not final approval or evidence
+that all experiments completed. Main.tex SHA8bdb24db3367497f26fc7c88f1d1226a2dbbbdbc5eca392e590d7ba58e1f497c;
+main.pdf SHA49928489350dd5638348b3cf6d78ae39f9a6c8571d5b05203c567e4add8e4034.
+Built-in compile and latexmk succeeded;10pages total,5main text,visually checked.
+Two underfull warnings remain; no undefined references or overfull boxes.
+The original instructor style and MRI figure remain unchanged.
+
+Current online source was backed up15:15PST through supported native Stanford
+Chrome access; exact6members match the previous saved online snapshot. No new
+upload has occurred. Do not use older ZIPs as the current draft. The local draft
+reconciles the original milestone and Kuba's pinned public source, distinguishes
+initial implementation from completed experiments, and acknowledges that
+historical outer-test scores were already viewed. Latestlive sham7/12 while the
+report's explicit14:57numeric snapshot records6; aggregate audit is pending.
+Prior independent numerical/text reviews do not constitute approval of the new
+author-requested prose. No assignment submission or final Git push occurred.
+
+# Historical local delivery — 3 December 2026 UTC
 
 The user explicitly requested a report of current partial work instead of waiting
 for every experiment. This is a separately named LOCAL MERGE CANDIDATE, not a

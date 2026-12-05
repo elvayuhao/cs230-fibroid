@@ -22,9 +22,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\textbf{Audited-results working draft, 3 December 2026 UTC; not submission-ready.}
-The verified methods and preliminary results below are provided for team review.
-\textit{To be written by the authors after reviewing the dashboard: one paragraph stating the problem, the controlled comparison, the main finding, and the principal limitation. Do not describe the proposed counterfactual-guided training as completed.}
+We investigate whether counterfactual-guided feature suppression improves
+small-fibroid MRI segmentation while preserving lesion evidence. On UMD, we
+compare U-Net baselines, matched suppression controls, TRAIN-only lesion edits,
+protected-channel training and adaptive schedules. In an audited frozen-BatchNorm
+comparison, the control's best patient Dice was 0.53246 versus 0.52294 for
+RSC-inspired suppression. Energy-matched lesion edits did not show the intended
+positive median feature contrast over sham edits. Preliminary full-duration
+protected-channel results also do not establish an advantage; control schedules
+and the complete study audit remain unfinished. The contribution is a controlled
+test of the proposed mechanism and its failure modes. Unverified counterfactual
+validity, limited small-lesion detection and repeated single-fold validation
+prevent claims of robust or clinical improvement.
 \end{abstract}
 
 \section{Introduction}
@@ -36,14 +45,9 @@ volumes. This is benign-fibroid segmentation, not cancer diagnosis or prevention
 We ask whether feature suppression improves segmentation without increasing
 false positives, and whether counterfactual sensitivity can identify lesion
 evidence worth protecting. Controlled baselines test suppression, normalization,
-context, anatomy supervision, sampling, learning rate and label availability;
-edit-validity diagnostics precede any counterfactual-guided training.
-
-Current results do not establish a suppression advantage: a frozen-BatchNorm
-control reached validation-selected Dice $0.53246$, compared with $0.52294$ for
-its matched RSC-inspired arm. All reported efficacy numbers below are from one
-development fold and seed. We retain negative results and distinguish completed
-experiments from proposed extensions.
+context, anatomy supervision, sampling, learning rate and label availability.
+We also test TRAIN-derived channel protection as an exploratory heuristic with
+sham and random-protection controls; healthy-tissue validity is not assumed.
 
 \section{Related work}
 \paragraph{Segmentation and optimization.}
@@ -60,16 +64,19 @@ it is not an exact replication of the classification paper. CF-Seg uses
 counterfactual images to improve anatomical segmentation in chest radiographs
 \cite{mehta2025cfseg}. Here the lesion itself is the target: removing it while
 retaining its original segmentation label would be inconsistent. We therefore
-test edit validity before using sensitivity to protect lesion-relevant channels.
-\teamtodo{Add the team's own comparison with the closest uterine-MRI segmentation study, and explain why this controlled baseline is the appropriate starting point.}
+test edit validity and distinguish heuristic channel protection from a validated
+lesion-specific intervention.
 
 \section{Dataset}
 UMD v3 contains 300 sagittal T2-weighted patient studies and pixel annotations
 (CC BY 4.0) \cite{pan2024umd}; our audited cache has 6,845 slices. Label 3 is
 myoma; wall/cavity labels support an auxiliary task. Current pilots use
-\textbf{204 training, 36 validation and 60 unopened outer-test patients}.
+\textbf{204 training, 36 validation and 60 outer-test patients excluded from
+the current continuation studies}.
 Folds are patient-level and lesion-burden stratified; validation is drawn from
-the four non-test folds. Only fold 0 is reported, not five-fold cross-validation.
+the four non-test folds. Only fold 0 is reported. Historical team milestone
+test scores were already viewed, so these patients cannot be represented as a
+pristine independent final test for subsequent development decisions.
 
 Resized inputs are patient-percentile clipped (0.5th--99.5th), standardized and
 bilinearly resized with antialiasing to $256\times256$. Masks use area-averaged
@@ -86,12 +93,9 @@ conditions do not inherit full-training-set supervision. The one-/three-/five-sl
 input options denote adjacent input channels, \emph{not one/three/five training
 examples per patient}.
 
-An external FUAS archive was also acquired \cite{zeng2026fuas}. Historical frozen-model
-inference has been saved for 638 T2-folder JPEGs from 26 patients. These cases have
-no segmentation ground truth in our evaluation pipeline; they support only
-qualitative inspection, not external Dice or an accuracy claim. This historical
-preview is separate from the requested new external-dataset evaluation, which
-has not yet been performed.
+Historical FUAS inference covers 638 T2-folder JPEGs from 26 patients without
+compatible ground truth \cite{zeng2026fuas}: qualitative inspection only, not
+external Dice. A new external-dataset evaluation remains unperformed.
 
 \section{Methods}
 \paragraph{Baseline and objective.}
@@ -120,13 +124,19 @@ A separate anatomy condition adds wall/cavity supervision; a context condition
 uses three adjacent slices. These are separate hypotheses, not components proven
 to work together.
 
-\paragraph{Counterfactual validity diagnostic.}
+\paragraph{Counterfactual diagnosis and protected hardship.}
 Using fixed $W_0$ and 12 training patients only, we compared ring-median and harmonic
 lesion-region edits with three equal-area uterine-wall sham edits. At three
 energy-matched doses, the design yields 288 edited images. The response is the
 change in bottleneck activations, not Dice. Hypothetical edited tissue is not
-verified healthy tissue. A credible lesion-specific signal is a prerequisite for
-counterfactual-guided protection; it is not assumed from visually plausible edits.
+verified healthy tissue. The exploratory Step 4 study protects 13 channels ranked
+by TRAIN-only lesion-minus-sham responses, excluding them from RSC suppression.
+All two-editor/three-dose responses enter the ranking; the 12 ranking patients
+use leave-one-patient-out scores. Sham protection ranks channels by sham-minus-
+other-sham responses; seeded-random protection exempts the same number without ranking.
+These controls test merely exempting channels. Continuous arms suppress in epochs
+1--12; Step 5 schedules suppress in epochs 4--9 only. Rankings are frozen before
+validation access; this tests a heuristic, not a healthy-tissue causal claim.
 
 \paragraph{Label budget and native detail.}
 The random-initialization study uses nested 21/51/102/204 labeled training patients,
@@ -223,9 +233,10 @@ $W_0$-initialized continuation: initialization, learning rate and BN policies di
 
 All six median lesion-minus-sham feature-sensitivity contrasts were negative in
 the energy-matched edit diagnostic (two editors, three doses). The tested edits
-therefore did not supply the intended positive lesion-specific signal. Protected
-counterfactual-guided training and learned healthy-tissue generation have not been
-run; this is an explicit validity gate, not a completed method with missing scores.
+did not supply the intended positive lesion-specific signal. A five-arm,
+two-epoch TRAIN-only mechanism pilot also found no demonstrated advantage.
+The subsequent full-duration exploratory comparison is reported separately below;
+its execution does not establish anatomical validity.
 
 \input{audited_update}
 
@@ -243,29 +254,37 @@ also have zero overlap under both arms. Separate local dashboard panes retain
 method-specific best/final input, reference, prediction and error views; external
 FUAS lacks ground truth. No threshold was tuned from these inspected examples.
 
-\teamtodo{After reviewing the same patients across methods, write your own explanation of the most important failure pattern and which result changed your hypothesis. State what the evidence supports and which explanations remain untested.}
 
 \section{Conclusion and Future Work}
-\teamtodo{Write the final conclusion yourselves after reviewing these audited results and the dashboard. Address whether the evidence supports the original hardship hypothesis, why the counterfactual validity gate matters, and what an independent evaluation would need.}
-At this reporting cutoff, audited native-detail, RSC, learning-rate and
-label-budget results are available, but ordinary Dropout is unresolved and
-protected counterfactual training remains scientifically gated. Further work
-requires completing and auditing the feasible experimental comparisons, then
-freezing a documented checkpoint, threshold and preprocessing before a separately
-reviewed new external evaluation. Any use of unlabeled data for
-training must be evaluated separately from zero-shot transfer. Additional folds,
-seeds, reliable physical-size evaluation and a genuinely independent final test
-remain necessary before generalization claims.
+Our original goal was to protect lesion-sensitive features while suppressing
+overused alternatives, improving small-fibroid segmentation with fewer labels.
+Current controlled results do not establish that benefit. Suppression did not
+outperform its audited control, and provisional protected-channel results offer
+no consistent gain. The main mechanistic limitation is that edit sensitivity
+has not been validated as lesion-specific evidence: sham responses and editing
+artifacts remain plausible explanations. More labels improved the random-init
+baseline, but counterfactual data efficiency is untested. Completing the missing
+controls and audit, validating edits, and testing a frozen protocol across
+seeds and independent patients are necessary before stronger claims.
 
 \clearpage
 \section{Contributions}
 \textbf{Draft attribution to confirm together.}
-Kuba Hashemian developed the shared baseline implementation and proposed the
-counterfactual-guided hardship research direction. Hao (Elva) Yu proposed comparison
-experiments, used Cursor-assisted implementation to run them, and analyzed the
-outputs. Automated assistance also implemented tests, performed artifact checks,
-organized W\&B/dashboard evidence and assembled this factual working draft.
+The inspected public baseline commit
+\href{https://github.com/thecodingkuba/CS230/commit/5fa7f8f888c9cc51bee53bf05db074dfe2749a4e}{\texttt{5fa7f8f}}
+by Kuba Hashemian implements the one-/three-/five-slice U-Net pipeline and initial
+DropBlock/skip-suppression variants (Step 1 and the initial Step 2 implementation).
+It does not contain a Step 3 counterfactual implementation; this does not exclude
+unpublished work. The original milestone records three completed fold-0 standard
+baselines, rather than completion of every proposed comparison.
+Hao (Elva) Yu organized the subsequent controlled comparisons, counterfactual
+diagnostics, exploratory protected-channel/schedule studies, label-budget
+baselines and evidence reporting, using Cursor/Codex-assisted implementation,
+execution and analysis. These contributions include incomplete work explicitly
+identified in the completion map. Automated assistance also implemented tests,
+performed artifact checks, organized W\&B/dashboard evidence and drafted text.
 \teamtodo{Confirm the final division of implementation, experiments and writing; add university email addresses and any human acknowledgments. Do not describe AI-generated implementation as individually hand-written code.}
+\teamtodo{The proposed abstract, interpretation and conclusion were drafted at Elva's request for review. Both authors must verify and revise them in their own words before submission; they are not recorded as author-approved. Confirm the closest-study comparison and qualitative interpretation.}
 
 \section{AI Disclosure}
 \textbf{Draft disclosure for author confirmation.} Cursor and OpenAI ChatGPT/Codex
@@ -273,8 +292,9 @@ were used for coding/debugging, test and audit scripts, experiment orchestration
 literature lookup, technical explanations, dashboard preparation, and organization
 of this partial report. AI-assisted artifact audits are not independent human,
 radiological or clinical review. The abstract, core interpretation and conclusion
-remain for the authors to write and verify in accordance with the course's policy;
-this document is not ready for submission unchanged.
+now contain an AI-assisted proposal requested by Elva, pending the authors' own
+revision and verification in accordance with the course's policy. This draft is
+not recorded as approved for submission unchanged.
 
 \section*{References}
 \renewcommand{\bibsection}{}
@@ -290,18 +310,26 @@ Step & Current status \\
 1. Baselines & 2D baseline and matched three-slice comparison completed. Full five-fold/seed replication and a matched five-slice extension are not reported here. \\
 2. Hardship & Random/importance/RSC-inspired suppression completed. Ordinary Dropout: resource-only smoke completed; full v1 failed before training; v2 remains local preparation, not a result. \\
 3. Counterfactuals & Two simple editors and a separate texture-donor diagnostic completed with sham/energy controls. Healthy-tissue validity remains unverified; learned generation not completed. \\
-4. Guided hardship & Not trained: edit-validity gate failed to support the intended feature-selection signal. \\
-5. Adaptive training & Normal--RSC--normal schedule completed; this is not counterfactual-guided adaptive training. \\
+4. Guided hardship & Clean, ordinary RSC, counterfactual-, sham- and random-protected continuous arms each trained for 12 epochs; full artifact acceptance pending. Healthy-tissue validity remains unverified. \\
+5. Adaptive training & Ordinary-RSC and counterfactual-protected schedules trained for 12 epochs; sham at 10/12 and random unstarted at the 4 December, 16:03 PST snapshot. Aggregate audit pending. \\
 6. Data efficiency & Random-init 10/25/50/100\% label-budget baselines completed; intervention-specific data-efficiency benefit remains untested. \\
 \bottomrule
 \end{tabular}
 
 \paragraph{Code and records.}
 \href{https://github.com/thecodingkuba/CS230}{Shared baseline repository};
-\href{https://github.com/Lorain777/cs230-fibroid-elva}{Elva's continuation repository};
+\href{https://github.com/elvayuhao/cs230-fibroid}{Elva's continuation repository};
 \href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid}{private W\&B}.
-Local continuation work is not all pushed; these links do not establish that
-every local experiment is publicly reproducible.
+Current training changes await the requested post-audit push. Numeric training
+curves are mirrored to private W\&B and grouped by step; queued updates alone do
+not establish remote readback or artifact acceptance. MRI, weights, caches and
+credentials are excluded from Git. Private links require authorized access.
+
+\paragraph{Implementation changes.}
+Extensions add matched streams, frozen BN, best/final audits, recall/FP metrics,
+private dashboards and execution checks. Current local work adds TRAIN-only
+channel protection, sham/random controls, 3/6/3 schedules and a checkpoint auditor.
+Kuba's baseline attribution and license are retained; full-study audit is pending.
 
 \paragraph{Evidence links.}
 \href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/runs/j92gg8w1}{Frozen-BN suppression};
@@ -320,7 +348,7 @@ The first full ordinary-Dropout job failed at strict compute verification before
 pixel/weight decoding or optimization. Its missing observed values prevent
 identifying the differing field. A later metadata-only probe matched the archived
 environment but cannot reconstruct that failure. V2 remains unlaunched local
-preparation with unresolved wrapper-review findings; no efficacy score is available.
+preparation without final launch acceptance; no efficacy score is available.
 The eight-update-per-arm smoke was resource/export evidence only, not training
 completion or an initialization source. The optional Mean Teacher arm is untrained.
 
@@ -342,6 +370,97 @@ Three-slice context & Final & .500330 & 77/176 & 4/38 & 6.0833 & 1.001572 \\
 \bottomrule
 \end{tabular}
 \end{table}
+\clearpage
+\section{Supplementary native-detail results}
+\begin{table}[!ht]
+\centering
+\caption{Native-grid validation, best \emph{and} final (epoch 12 for both).
+Small proxy: TRAIN Q25 $\leq102.25$ native voxels, not clinical size.
+FP includes isolated voxels. FG is the patient-mean foreground fraction.}
+\label{tab:native}
+\begin{tabular}{lrr}
+\toprule
+Measure & Reduced detail & Native detail \\
+\midrule
+Patient Dice & 0.316520 & 0.329458 \\
+Component recall & 82/176 & 92/176 \\
+Small-proxy recall & 4/25 & 4/25 \\
+FP components/patient & 157.4167 & 245.5833 \\
+Predicted FG fraction & 0.007305 & 0.011444 \\
+Reference FG fraction & 0.008997 & 0.008997 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \input{diagnostic_tables}
+\clearpage
+\section{Step 4 mechanism pilot and prespecified full study}
+\label{app:step45}
+\paragraph{Completed exploratory pilot.}
+Five matched arms used 12 TRAIN patients, one slice each, two epochs and 12 updates
+per arm (60 total), original $W_0$ and fresh optimizers. No validation/test pixels
+or cloud training were used. Best-training-loss and final were both epoch 2.
+Main audited ten checkpoints with 60 forwards; a separate AI reviewer checked
+source/JSON, not binary images or inference. This is TRAIN resubstitution only.
+
+\begin{table}[h]
+\centering
+\caption{Completed local mechanism pilot: TRAIN mean-slice Dice, best and final
+both epoch 2. These are not patient-volume validation scores.}
+\label{tab:step4pilot}
+\begin{tabular}{lrr}
+\toprule
+Arm & Best & Final \\
+\midrule
+Clean & .130183 & .130183 \\
+Ordinary RSC & .129464 & .129464 \\
+Counterfactual-protected RSC & .129495 & .129495 \\
+Sham-protected RSC & .130161 & .130161 \\
+Random-protected RSC & .129429 & .129429 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Counterfactual protection minus ordinary RSC was $+0.00003163$; only one of
+12 slice Dice values changed, and nine protected-RSC slices had zero overlap.
+The protected arm had 85 FP and 797 FN pixels. Masks differed at four of 12
+gated updates, replacing five of 156 dropped-channel slots. Only the first update
+shared identical model weights, so later differences are not causal attribution.
+Selected-channel bootstrap inclusion frequencies ranged from 8.6\% to 63.75\%,
+with none reaching 80\%; these measure ranking stability, not significance.
+The negative diagnostic remains unchanged.
+
+\paragraph{Prespecified full-study protocol.}
+The nine arms comprise clean training plus ordinary, counterfactual-, sham- and
+random-protected RSC, each of the latter four run continuously or on a
+normal--hardship--normal 3/6/3 schedule. Step 5 is this schedule, not Mean Teacher.
+Every arm uses 204 TRAIN patients, original $W_0$, fresh AdamW, frozen BN buffers,
+batch 16, learning rate/weight decay $10^{-4}$ and $12\times291$ updates
+(31,428 planned total). Inputs, augmentations and image gates are matched;
+inference is unmasked at threshold 0.5. The 36 validation patients are reused
+development data; 60 outer-test patients are excluded from this study,
+but historical team test scores have already been viewed during development.
+
+Rankings use all 24 saved JSON records (12 TRAIN patients, two editors, three
+doses). The top 13 channels are fixed even for negative scores; ranking patients
+use leave-one-patient-out scores and other TRAIN patients use pooled scores.
+Rankings/input hashes are sealed before new validation binary access. Sham and
+seeded-random protection control for merely exempting channels. Current file
+hashes alone do not establish historical immutable provenance or healthy tissue.
+
+The primary endpoints are counterfactual-minus-ordinary-RSC final patient Dice
+within each schedule. Best checkpoints including epoch 0, all controls, recall,
+small-proxy recall, FP, foreground and input/GT/prediction/error views are
+secondary. Planned paired-patient intervals use 10,000 fixed-seed bootstrap draws,
+are exploratory and unadjusted, and remain pending at this snapshot. Comparing
+continuous with scheduled suppression changes duration as well as timing.
+The aggregate audit requires all 18 selected checkpoint reinferences and all
+3,492 common input-batch replays; numerical agreement alone does not replace it.
+
+\paragraph{Current status.}
+Table~\ref{tab:step45current} gives seven trained arms as provisional results;
+the remaining schedules and complete artifact audit are pending. Synthetic
+tests and source/resource reviews support execution integrity, not efficacy.
+No clinical or anatomical-validity claim is supported. Optional Mean Teacher
+and a new independent external evaluation remain unperformed.
 \end{document}
 

@@ -1,0 +1,127 @@
+% Manual merge fragment, 4 December 2026. Seven completed rows verified 14:57 PST;
+% incomplete-arm status refreshed from actual saved records at 16:03 PST.
+% Requires booktabs and hyperref in the existing main.tex preamble.
+% Insert once at the end of Results, before Conclusion.
+% Replace overlapping older native-detail, texture and unfinished-work passages;
+% do not duplicate tables or overwrite the authors' abstract/interpretation.
+
+\subsection{Audited native-detail comparison}
+Both matched arms completed 12 epochs and passed the artifact audit. Best and
+final checkpoints both occur at epoch 12. The native-minus-reduced mean patient
+Dice difference was $+0.012938$, with an exploratory patient-bootstrap 95\%
+interval $[-0.022482,0.049167]$. Native detail increased component recall, but
+also false positives, without improving small-proxy recall. These results do
+not establish a benefit. Both arms use the same native-grid footprints and
+targets; this is not a matched comparison against historical resized-grid runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Native-grid validation: best and final epoch 12 for both arms.
+Small proxy is the TRAIN-defined lower-quartile cutoff of 102.25 native voxels,
+not a clinical size threshold. FP includes single-voxel fragments; foreground
+values are patient-mean fractions.}
+\label{tab:elva_native_dec03}
+\begin{tabular}{lrr}
+\toprule
+Measure & Reduced detail & Native detail \\
+\midrule
+Patient Dice & 0.316520 & 0.329458 \\
+Reference-component recall & 82/176 & 92/176 \\
+Small-proxy recall & 4/25 & 4/25 \\
+FP components per patient & 157.4167 & 245.5833 \\
+Predicted foreground fraction & 0.007305 & 0.011444 \\
+Reference foreground fraction & 0.008997 & 0.008997 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Counterfactual diagnostic and the Step 4 gate}
+The original energy-matched two-editor diagnostic had negative median
+lesion-minus-sham feature contrasts at all three doses for both editors.
+A separate TRAIN-only texture-donor diagnostic retained eight eligible patients
+and four exclusions. It used 96 energy-matched edits and 112 frozen-model
+forwards, with no optimization or validation/test images. At doses
+$0.25$, $0.5$ and $1$, median raw contrasts were respectively
+$-3.3473\times10^{-6}$, $+8.0104\times10^{-6}$ and
+$+8.4030\times10^{-5}$; positive-case counts were $4/8$, $5/8$ and $6/8$.
+These measure feature sensitivity, not segmentation accuracy.
+
+The low-dose median remains negative, one-third of cases were excluded, and
+the replacement anatomy and healthy-tissue interpretation are unverified.
+Consequently, an edit response cannot yet be treated as reliable lesion-specific
+evidence for selecting protected channels. We nevertheless tested TRAIN-derived
+channel protection as an explicitly exploratory heuristic, with sham-protected
+and random-protected controls. This does not establish healthy-tissue validity
+or overturn the original negative diagnostic.
+
+\subsection{Full-duration Step 4/5 comparison: provisional results}
+Five continuous arms have each completed 12 epochs. The ordinary-RSC and
+counterfactual-protected 3/6/3 scheduled arms have also completed 12 epochs;
+the sham schedule has reached epoch 10 and the random schedule has not started
+at the 4 December, 16:03 PST snapshot. The study uses 204 TRAIN patients, 36 validation
+patients, the same original $W_0$, fresh AdamW and matched inputs/updates.
+All efficacy estimates below are saved patient-volume validation results,
+not the earlier two-epoch TRAIN-only pilot.
+
+\begin{table}[htbp]
+\centering
+\caption{Provisional Step 4/5 results from saved numerical records.
+Best includes epoch 0; final is epoch 12. All seven rows have finished training,
+but the complete nine-arm checkpoint/reinference audit and independent artifact
+acceptance are pending. Unfinished schedules are not assigned final scores.}
+\label{tab:elva_step45_provisional_dec04}
+\begin{tabular}{lrrr}
+\toprule
+Arm & Best Dice & Best epoch & Final Dice \\
+\midrule
+Clean & .528590 & 3 & .499962 \\
+Ordinary RSC, continuous & .520396 & 1 & .499835 \\
+Counterfactual-protected, continuous & .520148 & 3 & .498827 \\
+Sham-protected, continuous & .518303 & 1 & .498110 \\
+Random-protected, continuous & .520660 & 1 & .499219 \\
+Ordinary RSC, scheduled & .528590 & 3 & .501388 \\
+Counterfactual-protected, scheduled & .528590 & 3 & .502728 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These point estimates do not establish a counterfactual-protection advantage.
+Both completed scheduled arms selected epoch 3, before suppression began,
+and share the clean model's best predictions. The prespecified primary outcome
+is final-epoch Dice; paired uncertainty analysis and complete control comparisons
+remain pending. A scheduled-versus-continuous contrast also changes suppression
+duration (six versus twelve epochs), so it does not isolate timing.
+
+\subsection{Unfinished comparisons and reporting limits}
+Ordinary all-ReLU elementwise inverted Dropout ($p=0.1$ versus $p=0$) has no
+full-training efficacy result. V1 failed at strict compute verification before
+pixel/weight decoding or optimization; the differing field remains unknown.
+A later successful metadata-only probe does not reconstruct that failure.
+The repaired pair remains unlaunched; successful software tests and resource
+diagnostics are not full-training efficacy evidence.
+This Dropout baseline is not a matched test of RSC bottleneck-channel ranking.
+The optional Mean Teacher comparison remains untrained.
+
+All efficacy comparisons are limited to one development fold and seed with
+reused validation data; no clinical or generalization benefit is established.
+The historical FUAS preview covers 26 patients and 638 T2-folder JPEGs without
+compatible fibroid ground truth, so it supports qualitative inspection only,
+not external Dice or accuracy. The separately requested new external-dataset
+application remains pending. These incomplete stages are not counted as completed
+experiments.
+
+\paragraph{Code availability and implementation changes.}
+The continuation repository is
+\href{https://github.com/elvayuhao/cs230-fibroid}{Elva's private repository},
+branch \texttt{elva/cs230-uterine-fibroid}. The latest local training changes
+await the requested post-audit code push; this paragraph does not claim that
+the current execution is already present in the remote repository.
+Changes include matched training streams, frozen-BatchNorm controls,
+best/final artifact audits, component-recall and false-positive diagnostics,
+private W\&B logging, dashboards, and bounded execution/provenance checks.
+The shared baseline attribution and license are retained. MRI images, weights,
+caches, credentials and private runtime receipts are excluded from Git.
+The \href{https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/workspace}{own W\&B project}
+remains private; access to either private resource requires the appropriate
+account permissions. The Git snapshot alone does not reproduce tests that need
+separately retained private evidence.
