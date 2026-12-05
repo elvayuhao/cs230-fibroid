@@ -267,3 +267,7 @@ campaigns/*/final_report*/*.blg
 campaigns/*/final_report*/*.fdb_latexmk
 campaigns/*/final_report*/*.fls
 campaigns/*/final_report*/*.out
+
+# Local Finder metadata and historical exported report bundles.
+.DS_Store
+campaigns/*/final_report*/elva_current_results_overleaf_*/

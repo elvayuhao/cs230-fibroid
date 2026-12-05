@@ -19,7 +19,7 @@ RSC-inspired experiments and audit/orchestration code are extensions, not claims
 to have authored Kuba's baseline. Code availability does not imply that every
 configuration was trained or evaluated in the reported campaign.
 
-## Current status on 3 December 2026
+## Current status on 4 December 2026, 16:09 PST
 
 - Completed and audited: baseline/control, random-suppression and RSC-inspired
   comparisons, schedule and learning-rate studies, efficiency comparisons,
@@ -30,13 +30,25 @@ configuration was trained or evaluated in the reported campaign.
   **not launched**. The launch-evidence verifier correctly refuses an oversized
   parameter-name report and one time-varying collection/run case identity.
   The user chose to retain the frozen files and deliver current results.
-- Step 4 counterfactual-guided training remains scientifically gated: the saved
-  controls do not establish reliable lesion-specific effects or verified healthy
-  replacement anatomy. Mean Teacher is implemented locally but untrained.
+- Step 4 is now tested as an explicitly exploratory channel-protection heuristic:
+  clean, ordinary RSC, counterfactual-, sham- and random-protected continuous arms
+  have each trained for 12 epochs. The original negative counterfactual diagnostic
+  is unchanged; reliable lesion specificity and healthy replacement anatomy
+  remain unverified. Full-study artifact acceptance is still pending.
+- Step 5 uses a 3-normal/6-hardship/3-normal schedule. Ordinary-RSC and
+  counterfactual-protected schedules have trained for 12 epochs; the sham schedule
+  has saved epoch 11/12 and random protection is next. This is a dated snapshot,
+  not a live completion claim. Mean Teacher is a separate, untrained extension.
+- Preliminary final validation Dice is 0.502728 for the counterfactual schedule
+  versus 0.501388 for scheduled RSC. Their best Dice is 0.528590 at epoch 3,
+  before suppression. Complete controls, paired uncertainty and the full audit
+  are pending; these values do not establish improvement.
 - A new external-dataset application remains pending. The historical FUAS
   preview has no compatible fibroid ground truth and supplies no external Dice.
-- Automatic experimentation is paused. Historical commands are records, not
-  instructions to relaunch completed or failed identities.
+- One reviewed local completion execution is active; no duplicate launch is
+  permitted. Historical commands are records, not instructions to relaunch
+  completed or failed identities. The failed disk-limited donor stays failed;
+  the completion preserves donor provenance and audits the combined study.
 
 ## Results and changes
 
@@ -65,7 +77,7 @@ claims, and are not a matched leaderboard against historical resized-grid runs.
 
 ## Access and report delivery
 
-- Repository: https://github.com/elvayuhao/cs230-fibroid-elva
+- Repository: https://github.com/elvayuhao/cs230-fibroid
 - Working branch: `elva/cs230-uterine-fibroid`
 - Own private W&B, essential results: https://forge.coreweave.com/wandb/elvayu-stanford-university/umd-fibroid/workspace?nw=vj0q070dic9
 - Existing Overleaf: https://www.overleaf.com/project/6b0e33fd75dd82c20f5ac7a7
@@ -77,12 +89,12 @@ the user's browser. Its essential-results view separates matched results from
 secondary protocols and preserves all original runs.
 
 The existing Overleaf project was backed up, reconciled with the user's edits,
-updated and compiled online. The report has five main-text pages and eight total
-pages including contributions, AI disclosure, references and appendices. It is
-not submission-ready: the authors must finish the abstract, their interpretation
-and conclusion, and confirm contributions and contact details. The repository's
-older report source is a historical snapshot; the live Overleaf project is the
-current edited report.
+updated and compiled online on 4 December. The saved source was downloaded and
+matched byte-for-byte; the actual online PDF has five main-text pages and ten
+total pages including contributions, AI disclosure, references and appendices.
+Its experiment cutoff is 16:03 PST. The proposed abstract, interpretation,
+conclusion and contributions still require author review; no assignment was
+submitted. The report source in this snapshot matches that online update.
 
 ## Reproducibility and exclusions
 
@@ -90,6 +102,8 @@ current edited report.
 experiment/audit/orchestration code, and `tests/` contains regression tests.
 The recorded full-suite result belongs to the original checkout and its exact
 private evidence, not a claim that a bare clone can reproduce all tests.
+The reviewed completion source set passed 3,846 tests before dispatch; current
+publishing work does not rerun that suite or alter frozen training/test sources.
 
 MRI images, checkpoints, caches, private runtime receipts, environment/credential
 files, report figure binaries, compiled reports and QA renders are intentionally
